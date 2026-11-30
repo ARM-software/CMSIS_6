@@ -270,7 +270,7 @@
       #define __PMU_NUM_EVENTCNT      8U
       #warning "__PMU_NUM_EVENTCNT not defined in device header file; using default!"
     #elif (__PMU_NUM_EVENTCNT > 8 || __PMU_NUM_EVENTCNT < 2)
-    #error "__PMU_NUM_EVENTCNT is out of range in device header file!" */
+    #error "__PMU_NUM_EVENTCNT is out of range in device header file!"
     #endif
   #endif
 
