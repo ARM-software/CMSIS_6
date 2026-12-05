@@ -36,9 +36,12 @@
 
 #if defined(__GIC_PRESENT) && (__GIC_PRESENT == 1U)
 
+/// First special interrupt ID in GICv1/v2
+#define IRQ_GIC_FIRST_SPECIAL_ID (1020U)
+
 /// Number of implemented interrupt lines
 #ifndef IRQ_GIC_LINE_COUNT
-#define IRQ_GIC_LINE_COUNT      (1020U)
+#define IRQ_GIC_LINE_COUNT       IRQ_GIC_FIRST_SPECIAL_ID
 #endif
 
 #ifndef IRQ_GIC_EXTERN_IRQ_TABLE
@@ -78,11 +81,16 @@ __WEAK int32_t IRQ_SetHandler (IRQn_ID_t irqn, IRQHandler_t handler) {
 
 /// The Interrupt Handler.
 __WEAK void IRQ_Handler (void) {
-  IRQn_Type irqn = GIC_AcknowledgePending ();
-  if (irqn < (IRQn_Type)IRQ_GIC_LINE_COUNT) {
-    IRQTable[irqn]();
+  // Preserve the source CPU ID regardless of IRQn_Type width.
+  const uint32_t ack = GICInterface->IAR;
+  const uint32_t intid = ack & 0x3FFU;
+
+  if (intid < IRQ_GIC_FIRST_SPECIAL_ID) {
+    if (intid < IRQ_GIC_LINE_COUNT) {
+      IRQTable[intid]();
+    }
+    GICInterface->EOIR = ack;
   }
-  GIC_EndInterrupt (irqn);
 }
 
 
