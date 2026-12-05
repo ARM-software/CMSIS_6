@@ -40,7 +40,7 @@
  *----------------------------------------------------------------------------*/
 void Vectors        (void) __attribute__ ((naked, section("RESET")));
 void Reset_Handler  (void) __attribute__ ((naked));
-void Default_Handler(void) __attribute__ ((noreturn));
+void Default_Handler(void);
 
 /*----------------------------------------------------------------------------
   Exception / Interrupt Handler
