@@ -152,6 +152,8 @@
 #define TC_CML1CACHE_ENDISABLE_DCACHE              1
 // <q0> TC_CML1Cache_CleanDCacheByAddrWhileDisabled
 #define TC_CML1CACHE_CLEANDCACHEBYADDRWHILEDISABLED 1
+// <q0> TC_CML1Cache_DCacheByAddr
+#define TC_CML1CACHE_DCACHEBYADDR                  1
 
 // </h>
 
