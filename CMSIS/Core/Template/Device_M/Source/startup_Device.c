@@ -43,7 +43,7 @@ extern __NO_RETURN void __PROGRAM_START(void);
   Internal References
  *---------------------------------------------------------------------------*/
 __NO_RETURN void Reset_Handler  (void);
-__NO_RETURN void Default_Handler(void);
+            void Default_Handler(void);
 
 /* ToDo: Add Cortex exception handler according the used Cortex-Core */
 /*---------------------------------------------------------------------------
