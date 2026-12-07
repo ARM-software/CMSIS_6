@@ -1,7 +1,7 @@
 function writeHeader() {
-    document.write('Version a35b6f64');
+    document.write('Version 80371534');
 };
 
 function writeFooter()  {
-    document.write('Generated on Wed Dec  2 2026 08:26:24 for CMSIS-NN a35b6f64. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
+    document.write('Generated on Mon Dec  7 2026 10:08:22 for CMSIS-NN 80371534. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
 };
