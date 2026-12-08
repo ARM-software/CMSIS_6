@@ -1,5 +1,5 @@
 // UNSUPPORTED: thumbv6m, thumbv7m, thumbv8m
-// RUN: %cc% %ccflags% %ccout% %T/%basename_t.o %s; llvm-objdump --mcpu=%mcpu% -d %T/%basename_t.o | FileCheck --allow-unused-prefixes --check-prefixes %prefixes% %s
+// RUN: %cc% %ccflags% %ccout% %T/%basename_t.o %s && llvm-objdump --mcpu=%mcpu% -d %T/%basename_t.o | FileCheck --allow-unused-prefixes --check-prefixes %prefixes% %s
 
 #include "cmsis_compiler.h"
 
@@ -36,5 +36,16 @@ void set_sp_usr() {
     // CHECK: mov sp, {{r[0-9]+}}
     // CHECK: msr CPSR_{{f?}}c, [[REG]]
     __set_SP_usr(u32);
+    // CHECK: {{(bx lr)|(pop {.*pc})}}
+}
+
+void set_sp_usr_arg(uint32_t stack) {
+    // CHECK-LABEL: <set_sp_usr_arg>:
+    // CHECK: mrs [[CPSR:r[0-9]+]], apsr
+    // CHECK: cps #{{31|0x1f}}
+    // The saved CPSR must not overwrite the stack address passed in a register.
+    // CHECK-NOT: mov sp, [[CPSR]]{{[[:space:]]*$}}
+    // CHECK: msr CPSR_{{f?}}c, [[CPSR]]
+    __set_SP_usr(stack);
     // CHECK: {{(bx lr)|(pop {.*pc})}}
 }
