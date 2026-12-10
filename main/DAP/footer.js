@@ -1,7 +1,7 @@
 function writeHeader() {
-    document.write('Version 0de7d944');
+    document.write('Version c9040f5d');
 };
 
 function writeFooter()  {
-    document.write('Generated on Mon Dec  7 2026 13:54:53 for CMSIS-DAP 0de7d944. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
+    document.write('Generated on Thu Dec 10 2026 08:36:11 for CMSIS-DAP c9040f5d. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
 };
