@@ -279,7 +279,7 @@ __STATIC_FORCEINLINE void __set_SP_usr(uint32_t topOfProcStack)
     "CPS     #0x1F      \n" // no effect in USR mode
     "MOV     sp, %1     \n"
     "MSR     cpsr_c, %0 \n" // no effect in USR mode
-    "ISB" : "=r"(cpsr) : "r" (topOfProcStack) : "memory"
+    "ISB" : "=&r"(cpsr) : "r" (topOfProcStack) : "memory"
    );
 }
 
