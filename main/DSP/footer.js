@@ -1,7 +1,7 @@
 function writeHeader() {
-    document.write('Version c9040f5d');
+    document.write('Version bcad3f32');
 };
 
 function writeFooter()  {
-    document.write('Generated on Thu Dec 10 2026 08:36:11 for CMSIS-DSP c9040f5d. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
+    document.write('Generated on Thu Dec 10 2026 10:41:35 for CMSIS-DSP bcad3f32. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
 };
