@@ -3,8 +3,8 @@
 
 #define IRQn_Type int
 
-// The NEON test configurations need this capability when including a core header.
-#if defined(__ARM_NEON) && !defined(__DSP_PRESENT)
+// Supply the DSP capability when required by the compiler.
+#if (defined(__ARM_NEON) || defined(__ARM_FEATURE_DSP)) && !defined(__DSP_PRESENT)
 #define __DSP_PRESENT 1U
 #endif
 #include CORE_HEADER
