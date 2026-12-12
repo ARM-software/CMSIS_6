@@ -271,8 +271,8 @@ typedef union
 {
   struct
   {
-    uint32_t M:4;                        /*!< \brief bit:  0.. 3  Mode field */
-    RESERVED(0:2, uint32_t)              /*          bit:  4.. 5  Reserved */
+    uint32_t M:5;                        /*!< \brief bit:  0.. 4  Mode encoding, including RES1 bit 4 */
+    RESERVED(0:1, uint32_t)              /*          bit:      5  Reserved */
     uint32_t F:1;                        /*!< \brief bit:      6  FIQ mask bit */
     uint32_t I:1;                        /*!< \brief bit:      7  IRQ mask bit */
     uint32_t A:1;                        /*!< \brief bit:      8  Asynchronous abort mask bit */
@@ -336,7 +336,7 @@ typedef union
 #define CPSR_F_Msk                       (1UL << CPSR_F_Pos)                    /*!< \brief CPSR: F Mask */
 
 #define CPSR_M_Pos                       0U                                     /*!< \brief CPSR: M Position */
-#define CPSR_M_Msk                       (0xFUL << CPSR_M_Pos)                  /*!< \brief CPSR: M Mask */
+#define CPSR_M_Msk                       (0x1FUL << CPSR_M_Pos)                 /*!< \brief CPSR: M Mask */
 
 #define CPSR_M_USR                       0x10U                                  /*!< \brief CPSR: M User mode (PL0) */
 #define CPSR_M_FIQ                       0x11U                                  /*!< \brief CPSR: M Fast Interrupt mode (PL1) */
