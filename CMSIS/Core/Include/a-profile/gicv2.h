@@ -283,13 +283,21 @@ typedef struct
 
 /* GICInterface IAR Register */
 #define GICInterface_IAR_INTID_Pos          0U                                              /*!< PTIM IAR: INTID Position */
-#define GICInterface_IAR_INTID_Msk          (0xFFFFFFU /*<< GICInterface_IAR_INTID_Pos*/)   /*!< PTIM IAR: INTID Mask */
+#define GICInterface_IAR_INTID_Msk          (0x3FFU /*<< GICInterface_IAR_INTID_Pos*/)   /*!< PTIM IAR: INTID Mask */
 #define GICInterface_IAR_INTID(x)           (((uint32_t)(((uint32_t)(x)) /*<< GICInterface_IAR_INTID_Pos*/)) & GICInterface_IAR_INTID_Msk)
+
+#define GICInterface_IAR_CPUID_Pos          10U                                              /*!< PTIM IAR: CPUID Position */
+#define GICInterface_IAR_CPUID_Msk          (0x7U << GICInterface_IAR_CPUID_Pos)             /*!< PTIM IAR: CPUID Mask */
+#define GICInterface_IAR_CPUID(x)           (((uint32_t)(((uint32_t)(x)) << GICInterface_IAR_CPUID_Pos)) & GICInterface_IAR_CPUID_Msk)
 
 /* GICInterface EOIR Register */
 #define GICInterface_EOIR_INTID_Pos         0U                                              /*!< PTIM EOIR: INTID Position */
-#define GICInterface_EOIR_INTID_Msk         (0xFFFFFFU /*<< GICInterface_EOIR_INTID_Pos*/)  /*!< PTIM EOIR: INTID Mask */
+#define GICInterface_EOIR_INTID_Msk         (0x3FFU /*<< GICInterface_EOIR_INTID_Pos*/)  /*!< PTIM EOIR: INTID Mask */
 #define GICInterface_EOIR_INTID(x)          (((uint32_t)(((uint32_t)(x)) /*<< GICInterface_EOIR_INTID_Pos*/)) & GICInterface_EOIR_INTID_Msk)
+
+#define GICInterface_EOIR_CPUID_Pos         10U                                              /*!< PTIM EOIR: CPUID Position */
+#define GICInterface_EOIR_CPUID_Msk         (0x7U << GICInterface_EOIR_CPUID_Pos)            /*!< PTIM EOIR: CPUID Mask */
+#define GICInterface_EOIR_CPUID(x)          (((uint32_t)(((uint32_t)(x)) << GICInterface_EOIR_CPUID_Pos)) & GICInterface_EOIR_CPUID_Msk)
 
 /* GICInterface RPR Register */
 #define GICInterface_RPR_INTID_Pos          0U                                              /*!< PTIM RPR: INTID Position */
@@ -301,6 +309,10 @@ typedef struct
 #define GICInterface_HPPIR_INTID_Msk        (0x3FFU /*<< GICInterface_HPPIR_INTID_Pos*/)     /*!< PTIM HPPIR: INTID Mask */
 #define GICInterface_HPPIR_INTID(x)         (((uint32_t)(((uint32_t)(x)) /*<< GICInterface_HPPIR_INTID_Pos*/)) & GICInterface_HPPIR_INTID_Msk)
 
+#define GICInterface_HPPIR_CPUID_Pos        10U                                              /*!< PTIM HPPIR: CPUID Position */
+#define GICInterface_HPPIR_CPUID_Msk        (0x7U << GICInterface_HPPIR_CPUID_Pos)           /*!< PTIM HPPIR: CPUID Mask */
+#define GICInterface_HPPIR_CPUID(x)         (((uint32_t)(((uint32_t)(x)) << GICInterface_HPPIR_CPUID_Pos)) & GICInterface_HPPIR_CPUID_Msk)
+
 /* GICInterface ABPR Register */
 #define GICInterface_ABPR_Binary_Point_Pos  0U                                               /*!< PTIM ABPR: Binary_Point Position */
 #define GICInterface_ABPR_Binary_Point_Msk  (0x7U /*<< GICInterface_ABPR_Binary_Point_Pos*/) /*!< PTIM ABPR: Binary_Point Mask */
@@ -308,18 +320,30 @@ typedef struct
 
 /* GICInterface AIAR Register */
 #define GICInterface_AIAR_INTID_Pos         0U                                              /*!< PTIM AIAR: INTID Position */
-#define GICInterface_AIAR_INTID_Msk         (0xFFFFFFU /*<< GICInterface_AIAR_INTID_Pos*/)  /*!< PTIM AIAR: INTID Mask */
+#define GICInterface_AIAR_INTID_Msk         (0x3FFU /*<< GICInterface_AIAR_INTID_Pos*/)  /*!< PTIM AIAR: INTID Mask */
 #define GICInterface_AIAR_INTID(x)          (((uint32_t)(((uint32_t)(x)) /*<< GICInterface_AIAR_INTID_Pos*/)) & GICInterface_AIAR_INTID_Msk)
+
+#define GICInterface_AIAR_CPUID_Pos         10U                                              /*!< PTIM AIAR: CPUID Position */
+#define GICInterface_AIAR_CPUID_Msk         (0x7U << GICInterface_AIAR_CPUID_Pos)            /*!< PTIM AIAR: CPUID Mask */
+#define GICInterface_AIAR_CPUID(x)          (((uint32_t)(((uint32_t)(x)) << GICInterface_AIAR_CPUID_Pos)) & GICInterface_AIAR_CPUID_Msk)
 
 /* GICInterface AEOIR Register */
 #define GICInterface_AEOIR_INTID_Pos        0U                                              /*!< PTIM AEOIR: INTID Position */
-#define GICInterface_AEOIR_INTID_Msk        (0xFFFFFFU /*<< GICInterface_AEOIR_INTID_Pos*/) /*!< PTIM AEOIR: INTID Mask */
+#define GICInterface_AEOIR_INTID_Msk        (0x3FFU /*<< GICInterface_AEOIR_INTID_Pos*/) /*!< PTIM AEOIR: INTID Mask */
 #define GICInterface_AEOIR_INTID(x)         (((uint32_t)(((uint32_t)(x)) /*<< GICInterface_AEOIR_INTID_Pos*/)) & GICInterface_AEOIR_INTID_Msk)
+
+#define GICInterface_AEOIR_CPUID_Pos        10U                                              /*!< PTIM AEOIR: CPUID Position */
+#define GICInterface_AEOIR_CPUID_Msk        (0x7U << GICInterface_AEOIR_CPUID_Pos)           /*!< PTIM AEOIR: CPUID Mask */
+#define GICInterface_AEOIR_CPUID(x)         (((uint32_t)(((uint32_t)(x)) << GICInterface_AEOIR_CPUID_Pos)) & GICInterface_AEOIR_CPUID_Msk)
 
 /* GICInterface AHPPIR Register */
 #define GICInterface_AHPPIR_INTID_Pos       0U                                               /*!< PTIM AHPPIR: INTID Position */
-#define GICInterface_AHPPIR_INTID_Msk       (0xFFFFFFU /*<< GICInterface_AHPPIR_INTID_Pos*/) /*!< PTIM AHPPIR: INTID Mask */
+#define GICInterface_AHPPIR_INTID_Msk       (0x3FFU /*<< GICInterface_AHPPIR_INTID_Pos*/) /*!< PTIM AHPPIR: INTID Mask */
 #define GICInterface_AHPPIR_INTID(x)        (((uint32_t)(((uint32_t)(x)) /*<< GICInterface_AHPPIR_INTID_Pos*/)) & GICInterface_AHPPIR_INTID_Msk)
+
+#define GICInterface_AHPPIR_CPUID_Pos       10U                                              /*!< PTIM AHPPIR: CPUID Position */
+#define GICInterface_AHPPIR_CPUID_Msk       (0x7U << GICInterface_AHPPIR_CPUID_Pos)          /*!< PTIM AHPPIR: CPUID Mask */
+#define GICInterface_AHPPIR_CPUID(x)        (((uint32_t)(((uint32_t)(x)) << GICInterface_AHPPIR_CPUID_Pos)) & GICInterface_AHPPIR_CPUID_Msk)
 
 /* GICInterface STATUSR Register */
 #define GICInterface_STATUSR_RRD_Pos        0U                                              /*!< GICInterface STATUSR: RRD Position */
@@ -361,8 +385,12 @@ typedef struct
 
 /* GICInterface DIR Register */
 #define GICInterface_DIR_INTID_Pos          0U                                              /*!< GICInterface DIR: INTID Position */
-#define GICInterface_DIR_INTID_Msk          (0xFFFFFFU /*<< GICInterface_DIR_INTID_Pos*/)   /*!< GICInterface DIR: INTID Mask */
+#define GICInterface_DIR_INTID_Msk          (0x3FFU /*<< GICInterface_DIR_INTID_Pos*/)   /*!< GICInterface DIR: INTID Mask */
 #define GICInterface_DIR_INTID(x)           (((uint32_t)(((uint32_t)(x)) /*<< GICInterface_DIR_INTID_Pos*/)) & GICInterface_DIR_INTID_Msk)
+
+#define GICInterface_DIR_CPUID_Pos          10U                                              /*!< GICInterface DIR: CPUID Position */
+#define GICInterface_DIR_CPUID_Msk          (0x7U << GICInterface_DIR_CPUID_Pos)             /*!< GICInterface DIR: CPUID Mask */
+#define GICInterface_DIR_CPUID(x)           (((uint32_t)(((uint32_t)(x)) << GICInterface_DIR_CPUID_Pos)) & GICInterface_DIR_CPUID_Msk)
 
 
   
