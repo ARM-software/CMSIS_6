@@ -27,7 +27,7 @@ uint32_t cpsr_mode_mask(void) {
     CPSR_Type value = { .w = 0U }; \
     value.b.field = maximum; \
     if (value.w != mask) return 0U; \
-    value.w = mask; \
+    value.w = UINT32_MAX; \
     if (value.b.field != maximum) return 0U; \
 } while (0)
 
