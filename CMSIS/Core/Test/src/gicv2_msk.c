@@ -22,3 +22,21 @@ _Static_assert(GICDistributor_IROUTER_Aff3(1U) == (1ULL << GICDistributor_IROUTE
 // The TYPER accessor must use its own mask, not one from another register.
 _Static_assert(GICDistributor_TYPER_ITLinesNumber(0xFFFFFFFFU) == 0x1FU,
                "GICDistributor_TYPER_ITLinesNumber must use ITLinesNumber_Msk");
+
+// GICv2 interrupt IDs are 10 bits wide. The CPU interface registers that
+// report or acknowledge an interrupt use the same field, so their masks must
+// not include the CPUID and reserved bits above it.
+CHECK_MSK(GICInterface_IAR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_EOIR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_HPPIR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_AIAR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_AEOIR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_AHPPIR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_DIR_INTID, 0x3FFUL);
+
+// Accessors must drop the CPUID field (IAR/HPPIR bits 10..12) and reserved
+// bits, leaving only the interrupt ID.
+_Static_assert(GICInterface_IAR_INTID(0xFFFFFFFFU) == 0x3FFU,
+               "GICInterface_IAR_INTID must return only the interrupt ID");
+_Static_assert(GICInterface_HPPIR_INTID(0xFFFFFFFFU) == 0x3FFU,
+               "GICInterface_HPPIR_INTID must return only the interrupt ID");
