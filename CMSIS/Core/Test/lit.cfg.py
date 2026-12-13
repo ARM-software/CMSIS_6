@@ -1424,6 +1424,7 @@ if DEVICES[device]['arch'].startswith('thumb'):
 elif DEVICES[device]['arch'].startswith('arm'):
     prefixes += ['CHECK-ARM']
 
+config.available_features.update((toolchain.lower(), DEVICES[device]['mcpu']))
 if DEVICES[device]["mfpu"] != 'none':
     config.available_features.add('fpu')
 for feature in DEVICES[device]['features']:
