@@ -3,5 +3,5 @@ function writeHeader() {
 };
 
 function writeFooter()  {
-    document.write('Generated on Mon Dec 14 2026 11:40:29 for CMSIS-RTOS2 2.3.0. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
+    document.write('Generated on Mon Dec 14 2026 14:01:39 for CMSIS-RTOS2 2.3.0. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
 };
