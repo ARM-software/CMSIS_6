@@ -552,7 +552,7 @@ typedef union
   } s;                                   /*!< \brief Structure used for bit  access in short format */
   struct
   {
-    uint32_t STATUS:5;                   /*!< \brief bit: 0.. 5  Fault Status bits */
+    uint32_t STATUS:6;                   /*!< \brief bit: 0.. 5  Fault Status bits */
     RESERVED(0:3, uint32_t)
     uint32_t LPAE:1;                     /*!< \brief bit:     9  Large Physical Address Extension */
     RESERVED(1:1, uint32_t)
