@@ -134,8 +134,8 @@ typedef struct _ARM_CAN_OBJ_CAPABILITIES {
 #define ARM_CAN_ID_IDE_Msk             (1UL    << ARM_CAN_ID_IDE_Pos)
 
 /****** CAN Identifier encoding *****/
-#define ARM_CAN_STANDARD_ID(id)        (id & 0x000007FFUL)                      ///< CAN identifier in standard format (11-bits)
-#define ARM_CAN_EXTENDED_ID(id)       ((id & 0x1FFFFFFFUL) | ARM_CAN_ID_IDE_Msk)///< CAN identifier in extended format (29-bits)
+#define ARM_CAN_STANDARD_ID(id)       ((id) & 0x000007FFUL)                      ///< CAN identifier in standard format (11-bits)
+#define ARM_CAN_EXTENDED_ID(id)      (((id) & 0x1FFFFFFFUL) | ARM_CAN_ID_IDE_Msk) ///< CAN identifier in extended format (29-bits)
 
 /**
 \brief CAN Message Information
