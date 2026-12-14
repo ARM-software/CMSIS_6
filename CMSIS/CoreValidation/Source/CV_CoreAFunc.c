@@ -7,6 +7,7 @@
 
 #include "CV_Framework.h"
 #include "cmsis_cv.h"
+#include "irq_ctrl.h"
 
 /*-----------------------------------------------------------------------------
  *      Test implementation
@@ -29,6 +30,10 @@ void TC_CoreAFunc_IRQ(void) {
   ASSERT_TRUE((cpsr & CPSR_I_Msk) == CPSR_I_Msk);
 
   __set_CPSR(orig);
+
+  // Neither a negative ID nor the first special GIC ID is configurable.
+  ASSERT_TRUE(IRQ_SetMode(-1, IRQ_MODE_TRIG_EDGE) == -1);
+  ASSERT_TRUE(IRQ_SetMode(1020, IRQ_MODE_TRIG_EDGE) == -1);
 }
 
 /*=======0=========1=========2=========3=========4=========5=========6=========7=========8=========9=========0=========1====*/
