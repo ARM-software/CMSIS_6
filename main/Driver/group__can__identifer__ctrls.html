@@ -135,10 +135,10 @@ $(document).ready(function(){initNavTree('group__can__identifer__ctrls.html','')
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:ga561635b816ddaf5fb87377155fc692c7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__can__identifer__ctrls.html#ga561635b816ddaf5fb87377155fc692c7">ARM_CAN_STANDARD_ID</a>(id)&#160;&#160;&#160;(id &amp; 0x000007FFUL)</td></tr>
+<tr class="memitem:ga561635b816ddaf5fb87377155fc692c7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__can__identifer__ctrls.html#ga561635b816ddaf5fb87377155fc692c7">ARM_CAN_STANDARD_ID</a>(id)&#160;&#160;&#160;((id) &amp; 0x000007FFUL)</td></tr>
 <tr class="memdesc:ga561635b816ddaf5fb87377155fc692c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">CAN identifier in standard format (11-bits)  <br /></td></tr>
 <tr class="separator:ga561635b816ddaf5fb87377155fc692c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gae7d4efb6fb49e1ec47c2b12e22f37cae"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__can__identifer__ctrls.html#gae7d4efb6fb49e1ec47c2b12e22f37cae">ARM_CAN_EXTENDED_ID</a>(id)&#160;&#160;&#160;((id &amp; 0x1FFFFFFFUL) | <a class="el" href="Driver__CAN_8h.html#abd2dde58dd280c29aaba971dcc11ce66">ARM_CAN_ID_IDE_Msk</a>)</td></tr>
+<tr class="memitem:gae7d4efb6fb49e1ec47c2b12e22f37cae"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__can__identifer__ctrls.html#gae7d4efb6fb49e1ec47c2b12e22f37cae">ARM_CAN_EXTENDED_ID</a>(id)&#160;&#160;&#160;(((id) &amp; 0x1FFFFFFFUL) | <a class="el" href="Driver__CAN_8h.html#abd2dde58dd280c29aaba971dcc11ce66">ARM_CAN_ID_IDE_Msk</a>)</td></tr>
 <tr class="memdesc:gae7d4efb6fb49e1ec47c2b12e22f37cae"><td class="mdescLeft">&#160;</td><td class="mdescRight">CAN identifier in extended format (29-bits)  <br /></td></tr>
 <tr class="separator:gae7d4efb6fb49e1ec47c2b12e22f37cae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -156,7 +156,7 @@ Macros</h2></td></tr>
           <td>(</td>
           <td class="paramtype">&#160;</td>
           <td class="paramname">id</td><td>)</td>
-          <td>&#160;&#160;&#160;(id &amp; 0x000007FFUL)</td>
+          <td>&#160;&#160;&#160;((id) &amp; 0x000007FFUL)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -177,7 +177,7 @@ Macros</h2></td></tr>
           <td>(</td>
           <td class="paramtype">&#160;</td>
           <td class="paramname">id</td><td>)</td>
-          <td>&#160;&#160;&#160;((id &amp; 0x1FFFFFFFUL) | <a class="el" href="Driver__CAN_8h.html#abd2dde58dd280c29aaba971dcc11ce66">ARM_CAN_ID_IDE_Msk</a>)</td>
+          <td>&#160;&#160;&#160;(((id) &amp; 0x1FFFFFFFUL) | <a class="el" href="Driver__CAN_8h.html#abd2dde58dd280c29aaba971dcc11ce66">ARM_CAN_ID_IDE_Msk</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
