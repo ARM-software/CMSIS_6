@@ -2046,7 +2046,7 @@ typedef struct
 #define PMU_INTENSET_CNT30_ENABLE_Msk        (1UL << PMU_INTENSET_CNT30_ENABLE_Pos)        /*!< PMU INTENSET: Event Counter 30 Interrupt Enable Set Mask */
 
 #define PMU_INTENSET_CYCCNT_ENABLE_Pos        31U                                          /*!< PMU INTENSET: Cycle Counter Interrupt Enable Set Position */
-#define PMU_INTENSET_CCYCNT_ENABLE_Msk       (1UL << PMU_INTENSET_CYCCNT_ENABLE_Pos)       /*!< PMU INTENSET: Cycle Counter Interrupt Enable Set Mask */
+#define PMU_INTENSET_CYCCNT_ENABLE_Msk       (1UL << PMU_INTENSET_CYCCNT_ENABLE_Pos)       /*!< PMU INTENSET: Cycle Counter Interrupt Enable Set Mask */
 
 /** \brief PMU Interrupt Enable Clear Register Definitions */
 #define PMU_INTENCLR_CNT0_ENABLE_Pos          0U                                           /*!< PMU INTENCLR: Event Counter 0 Interrupt Enable Clear Position */
@@ -3221,6 +3221,10 @@ typedef struct
 
 #define SCB_AIRCR_ENDIANESS_Pos            SCB_AIRCR_ENDIANNESS_Pos
 #define SCB_AIRCR_ENDIANESS_Msk            SCB_AIRCR_ENDIANNESS_Msk
+
+#if defined (__PMU_PRESENT) && (__PMU_PRESENT == 1U)
+#define PMU_INTENSET_CCYCNT_ENABLE_Msk     PMU_INTENSET_CYCCNT_ENABLE_Msk /* deprecated misspelling */
+#endif
 
 #endif // CMSIS_DISABLE_DEPRECATED
 
