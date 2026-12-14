@@ -331,7 +331,7 @@ Functions</h2></td></tr>
 <div class="ttc" id="agroup__irq__mode__defs_html_gaa9a8e0968a4ccd57eb7544a16d05f24d"><div class="ttname"><a href="group__irq__mode__defs.html#gaa9a8e0968a4ccd57eb7544a16d05f24d">IRQ_MODE_TRIG_EDGE</a></div><div class="ttdeci">#define IRQ_MODE_TRIG_EDGE</div><div class="ttdoc">Trigger: edge triggered interrupt.</div></div>
 <div class="ttc" id="agroup__irq__mode__defs_html_gab0d022bbd15beb1a6578b5535d95f9cf"><div class="ttname"><a href="group__irq__mode__defs.html#gab0d022bbd15beb1a6578b5535d95f9cf">IRQ_MODE_TYPE_IRQ</a></div><div class="ttdeci">#define IRQ_MODE_TYPE_IRQ</div><div class="ttdoc">Type: interrupt source triggers CPU IRQ line.</div></div>
 <div class="ttc" id="agroup__irq__mode__defs_html_gacb276aa0488a9bf1aa56e1072d2a15a5"><div class="ttname"><a href="group__irq__mode__defs.html#gacb276aa0488a9bf1aa56e1072d2a15a5">IRQ_MODE_CPU_0</a></div><div class="ttdeci">#define IRQ_MODE_CPU_0</div><div class="ttdoc">CPU: interrupt targets CPU 0.</div></div>
-<div class="ttc" id="airq__ctrl_8h_html_ac62964c04a7fed2c84aeea9e34f415e2"><div class="ttname"><a href="irq__ctrl_8h.html#ac62964c04a7fed2c84aeea9e34f415e2">IRQn_ID_t</a></div><div class="ttdeci">int32_t IRQn_ID_t</div><div class="ttdoc">Interrupt ID number data type.</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:43</div></div>
+<div class="ttc" id="airq__ctrl_8h_html_ac62964c04a7fed2c84aeea9e34f415e2"><div class="ttname"><a href="irq__ctrl_8h.html#ac62964c04a7fed2c84aeea9e34f415e2">IRQn_ID_t</a></div><div class="ttdeci">int32_t IRQn_ID_t</div><div class="ttdoc">Interrupt ID number data type.</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:47</div></div>
 </div><!-- fragment --> <h2 class="groupheader">Enumeration Type Documentation</h2>
 <a id="ga7e1129cd8a196f4284d41db3e82ad5c8" name="ga7e1129cd8a196f4284d41db3e82ad5c8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga7e1129cd8a196f4284d41db3e82ad5c8">&#9670;&#160;</a></span>IRQn_Type</h2>
@@ -711,7 +711,7 @@ Functions</h2></td></tr>
 <div class="line">  <span class="keywordflow">return</span> (h);</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__irq__ctrl__gr_html_gaa2a2df8fbc7bad465ada49bd690f65d5"><div class="ttname"><a href="group__irq__ctrl__gr.html#gaa2a2df8fbc7bad465ada49bd690f65d5">IRQ_GetHandler</a></div><div class="ttdeci">IRQHandler_t IRQ_GetHandler(IRQn_ID_t irqn)</div><div class="ttdoc">Get the registered interrupt handler.</div></div>
-<div class="ttc" id="airq__ctrl_8h_html_a27589275c894aa295615df4764404b98"><div class="ttname"><a href="irq__ctrl_8h.html#a27589275c894aa295615df4764404b98">IRQHandler_t</a></div><div class="ttdeci">void(* IRQHandler_t)(void)</div><div class="ttdoc">Interrupt handler data type.</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:37</div></div>
+<div class="ttc" id="airq__ctrl_8h_html_a27589275c894aa295615df4764404b98"><div class="ttname"><a href="irq__ctrl_8h.html#a27589275c894aa295615df4764404b98">IRQHandler_t</a></div><div class="ttdeci">void(* IRQHandler_t)(void)</div><div class="ttdoc">Interrupt handler data type.</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:41</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -771,7 +771,7 @@ Functions</h2></td></tr>
 <div class="ttc" id="agroup__irq__ctrl__gr_html_gadba142ee49ae8f52f76b603c926ad711"><div class="ttname"><a href="group__irq__ctrl__gr.html#gadba142ee49ae8f52f76b603c926ad711">IRQ_GetMode</a></div><div class="ttdeci">uint32_t IRQ_GetMode(IRQn_ID_t irqn)</div><div class="ttdoc">Get interrupt mode configuration.</div></div>
 <div class="ttc" id="agroup__irq__mode__defs_html_gaacb93ae158e548c54698a7230647804a"><div class="ttname"><a href="group__irq__mode__defs.html#gaacb93ae158e548c54698a7230647804a">IRQ_MODE_ERROR</a></div><div class="ttdeci">#define IRQ_MODE_ERROR</div><div class="ttdoc">Bit indicating mode value error.</div></div>
 <div class="ttc" id="agroup__irq__mode__defs_html_gabc31ba71612436a6ccc49342f35fec58"><div class="ttname"><a href="group__irq__mode__defs.html#gabc31ba71612436a6ccc49342f35fec58">IRQ_MODE_TRIG_LEVEL</a></div><div class="ttdeci">#define IRQ_MODE_TRIG_LEVEL</div><div class="ttdoc">Trigger: level triggered interrupt.</div></div>
-<div class="ttc" id="airq__ctrl_8h_html_ab7527409c193021e65aaf4d519caea46"><div class="ttname"><a href="irq__ctrl_8h.html#ab7527409c193021e65aaf4d519caea46">IRQ_MODE_CPU_Pos</a></div><div class="ttdeci">#define IRQ_MODE_CPU_Pos</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:67</div></div>
+<div class="ttc" id="airq__ctrl_8h_html_ab7527409c193021e65aaf4d519caea46"><div class="ttname"><a href="irq__ctrl_8h.html#ab7527409c193021e65aaf4d519caea46">IRQ_MODE_CPU_Pos</a></div><div class="ttdeci">#define IRQ_MODE_CPU_Pos</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:71</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -1117,10 +1117,10 @@ Functions</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="agroup__irq__mode__defs_html_ga7498851a6a7f3e2c5e087041617f5be7"><div class="ttname"><a href="group__irq__mode__defs.html#ga7498851a6a7f3e2c5e087041617f5be7">IRQ_MODE_DOMAIN_NONSECURE</a></div><div class="ttdeci">#define IRQ_MODE_DOMAIN_NONSECURE</div><div class="ttdoc">Domain: interrupt is targeting non-secure domain.</div></div>
 <div class="ttc" id="agroup__irq__mode__defs_html_gad3d0505689768247c67495b7359e147f"><div class="ttname"><a href="group__irq__mode__defs.html#gad3d0505689768247c67495b7359e147f">IRQ_MODE_CPU_ALL</a></div><div class="ttdeci">#define IRQ_MODE_CPU_ALL</div><div class="ttdoc">CPU: interrupt targets all CPUs.</div></div>
-<div class="ttc" id="airq__ctrl_8h_html_a2fafbaf2f6da5241ad97af6c493fa218"><div class="ttname"><a href="irq__ctrl_8h.html#a2fafbaf2f6da5241ad97af6c493fa218">IRQ_MODE_TRIG_Msk</a></div><div class="ttdeci">#define IRQ_MODE_TRIG_Msk</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:48</div></div>
-<div class="ttc" id="airq__ctrl_8h_html_a7b0581db3736a143cd582cd2457bf3cc"><div class="ttname"><a href="irq__ctrl_8h.html#a7b0581db3736a143cd582cd2457bf3cc">IRQ_MODE_TYPE_Msk</a></div><div class="ttdeci">#define IRQ_MODE_TYPE_Msk</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:58</div></div>
-<div class="ttc" id="airq__ctrl_8h_html_a96f739279c27f3e56ede4f28de4a48d8"><div class="ttname"><a href="irq__ctrl_8h.html#a96f739279c27f3e56ede4f28de4a48d8">IRQ_MODE_CPU_Msk</a></div><div class="ttdeci">#define IRQ_MODE_CPU_Msk</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:68</div></div>
-<div class="ttc" id="airq__ctrl_8h_html_afdc87f9fda2bafac2b0399ebdb39bf3e"><div class="ttname"><a href="irq__ctrl_8h.html#afdc87f9fda2bafac2b0399ebdb39bf3e">IRQ_MODE_DOMAIN_Msk</a></div><div class="ttdeci">#define IRQ_MODE_DOMAIN_Msk</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:63</div></div>
+<div class="ttc" id="airq__ctrl_8h_html_a2fafbaf2f6da5241ad97af6c493fa218"><div class="ttname"><a href="irq__ctrl_8h.html#a2fafbaf2f6da5241ad97af6c493fa218">IRQ_MODE_TRIG_Msk</a></div><div class="ttdeci">#define IRQ_MODE_TRIG_Msk</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:52</div></div>
+<div class="ttc" id="airq__ctrl_8h_html_a7b0581db3736a143cd582cd2457bf3cc"><div class="ttname"><a href="irq__ctrl_8h.html#a7b0581db3736a143cd582cd2457bf3cc">IRQ_MODE_TYPE_Msk</a></div><div class="ttdeci">#define IRQ_MODE_TYPE_Msk</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:62</div></div>
+<div class="ttc" id="airq__ctrl_8h_html_a96f739279c27f3e56ede4f28de4a48d8"><div class="ttname"><a href="irq__ctrl_8h.html#a96f739279c27f3e56ede4f28de4a48d8">IRQ_MODE_CPU_Msk</a></div><div class="ttdeci">#define IRQ_MODE_CPU_Msk</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:72</div></div>
+<div class="ttc" id="airq__ctrl_8h_html_afdc87f9fda2bafac2b0399ebdb39bf3e"><div class="ttname"><a href="irq__ctrl_8h.html#afdc87f9fda2bafac2b0399ebdb39bf3e">IRQ_MODE_DOMAIN_Msk</a></div><div class="ttdeci">#define IRQ_MODE_DOMAIN_Msk</div><div class="ttdef"><b>Definition:</b> irq_ctrl.h:67</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
