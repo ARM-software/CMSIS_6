@@ -679,7 +679,18 @@ __STATIC_FORCEINLINE void __disable_fault_irq(void)
 __STATIC_FORCEINLINE uint32_t __get_FPSCR(void)
 {
 #if (defined(__ARM_FP) && (__ARM_FP >= 1))
-  return (__builtin_arm_get_fpscr());
+  #if defined (__aarch64__)
+    // AArch64 has no FPSCR: FPCR holds the control and trap enable bits and
+    // FPSR the cumulative exception and condition flags. Merge both registers
+    // in the AArch32 FPSCR layout so that get and set are symmetric.
+    uint64_t fpcr;
+    uint64_t fpsr;
+    __ASM volatile ("mrs %0, fpcr" : "=r" (fpcr));
+    __ASM volatile ("mrs %0, fpsr" : "=r" (fpsr));
+    return (uint32_t)(((fpcr & 0x07FFFF00U) | (fpsr & 0xF800009FU)));
+  #else
+    return (__builtin_arm_get_fpscr());
+  #endif
 #else
   return (0U);
 #endif
@@ -694,7 +705,18 @@ __STATIC_FORCEINLINE uint32_t __get_FPSCR(void)
 __STATIC_FORCEINLINE void __set_FPSCR(uint32_t fpscr)
 {
 #if (defined(__ARM_FP) && (__ARM_FP >= 1))
-  __builtin_arm_set_fpscr(fpscr);
+  #if defined (__aarch64__)
+    // AArch64 has no FPSCR: FPCR holds the control and trap enable bits and
+    // FPSR the cumulative exception and condition flags. Keep the FPCR bits
+    // that have no AArch32 FPSCR counterpart (AH, FIZ and NEP).
+    uint64_t fpcr;
+    __ASM volatile ("mrs %0, fpcr" : "=r" (fpcr));
+    fpcr  = (fpcr & ~((uint64_t)0x07FFFF00U)) | ((uint64_t)(fpscr & 0x07FFFF00U));
+    __ASM volatile ("msr fpcr, %0" : : "r" (fpcr));
+    __ASM volatile ("msr fpsr, %0" : : "r" ((uint64_t)(fpscr & 0xF800009FU)) : "memory");
+  #else
+    __builtin_arm_set_fpscr(fpscr);
+  #endif
 #else
   (void)fpscr;
 #endif
