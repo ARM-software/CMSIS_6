@@ -193,6 +193,8 @@ __STATIC_FORCEINLINE int32_t __SMMLA (int32_t op1, int32_t op2, int32_t op3)
   @{
  */
 
+#if !defined (__aarch64__)
+/* CPSR and the AArch32 processor modes do not exist in AArch64 state. */
 /** \brief  Get CPSR Register
     \return               CPSR Register value
  */
@@ -226,6 +228,7 @@ __STATIC_FORCEINLINE void __set_mode(uint32_t mode)
 {
   __ASM volatile("MSR  cpsr_c, %0" : : "r" (mode) : "memory");
 }
+#endif /* !defined (__aarch64__) */
 
 /** \brief  Get Stack Pointer
     \return Stack Pointer value
@@ -245,6 +248,8 @@ __STATIC_FORCEINLINE void __set_SP(uint32_t stack)
   __ASM volatile("MOV  sp, %0" : : "r" (stack) : "memory");
 }
 
+#if !defined (__aarch64__)
+/* The banked USR/SYS stack pointer is only accessible in AArch32 state. */
 /** \brief  Get USR/SYS Stack Pointer
     \return USR/SYS Stack Pointer value
  */
@@ -276,7 +281,10 @@ __STATIC_FORCEINLINE void __set_SP_usr(uint32_t topOfProcStack)
     "ISB" : "=&r"(cpsr) : "r" (topOfProcStack) : "memory"
    );
 }
+#endif /* !defined (__aarch64__) */
 
+#if !defined (__aarch64__)
+/* FPEXC and the CP15 accessors are only available in AArch32 state. */
 /** \brief  Get FPEXC
     \return               Floating Point Exception Control register value
  */
@@ -312,5 +320,6 @@ __STATIC_FORCEINLINE void __set_FPEXC(uint32_t fpexc)
 #define __set_CP(cp, op1, Rt, CRn, CRm, op2) __ASM volatile("MCR p" # cp ", " # op1 ", %0, c" # CRn ", c" # CRm ", " # op2 : : "r" (Rt) : "memory" )
 #define __get_CP64(cp, op1, Rt, CRm)         __ASM volatile("MRRC p" # cp ", " # op1 ", %Q0, %R0, c" # CRm  : "=r" (Rt) : : "memory" )
 #define __set_CP64(cp, op1, Rt, CRm)         __ASM volatile("MCRR p" # cp ", " # op1 ", %Q0, %R0, c" # CRm  : : "r" (Rt) : "memory" )
+#endif /* !defined (__aarch64__) */
 
 #endif /* __CMSIS_CLANG_A_H */
