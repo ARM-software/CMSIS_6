@@ -31,6 +31,10 @@
 
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #ifndef IRQHANDLER_T
 #define IRQHANDLER_T
 /// Interrupt handler data type
@@ -186,5 +190,9 @@ int32_t IRQ_SetPriorityGroupBits (uint32_t bits);
 /// \return current number of MSB bits included in the group priority field comparison with
 ///         optional IRQ_PRIORITY_ERROR bit set.
 uint32_t IRQ_GetPriorityGroupBits (void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif  // IRQ_CTRL_H_
