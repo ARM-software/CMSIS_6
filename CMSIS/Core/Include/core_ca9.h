@@ -23,9 +23,9 @@
 #define __CORTEX_A           9U    /*!< \brief Cortex-A9 Core */
 
 #if defined __CHECK_DEVICE_DEFINES
-  #ifndef __CA7_REV
-    #define __CA7_REV              0x0000U
-    #warning "__CA7_REV not defined in device header file; using default!"
+  #ifndef __CA9_REV
+    #define __CA9_REV              0x0000U
+    #warning "__CA9_REV not defined in device header file; using default!"
   #endif
 #endif
 
