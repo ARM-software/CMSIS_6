@@ -271,7 +271,8 @@ __WEAK IRQn_ID_t IRQ_GetActiveIRQ (void) {
   /* Dummy read to avoid GIC 390 errata 801120 */
   GIC_GetHighPendingIRQ();
 
-  irqn = GIC_AcknowledgePending();
+  // Preserve the SGI source CPU and special IDs even with a short IRQn_Type.
+  irqn = (IRQn_ID_t)GICInterface->IAR;
 
   __DSB();
 
@@ -283,7 +284,7 @@ __WEAK IRQn_ID_t IRQ_GetActiveIRQ (void) {
   /* Special IDs 1020=0x3FC and 1021=0x3FD are reserved values in GICv1 and GICv2  */
   /* so will not occur here.                                                       */
 
-  if ((irqn == 0) || (irqn >= 0x3FE)) {
+  if ((irqn == 0) || (irqn == 0x3FE) || (irqn == 0x3FF)) {
     /* Unlock the CPU interface with a dummy write to Interrupt Priority Register */
     prio = GIC_GetPriority((IRQn_Type)0);
     GIC_SetPriority ((IRQn_Type)0, prio);
@@ -310,14 +311,13 @@ __WEAK IRQn_ID_t IRQ_GetActiveFIQ (void) {
 /// Signal end of interrupt processing.
 __WEAK int32_t IRQ_EndOfInterrupt (IRQn_ID_t irqn) {
   int32_t status;
-  IRQn_Type irq = (IRQn_Type)irqn;
+  const uint32_t intid = (uint32_t)irqn & 0x3FFU;
 
-  irqn &= 0x3FFU;
+  if ((intid < IRQ_GIC_FIRST_SPECIAL_ID) && (intid < IRQ_GIC_LINE_COUNT)) {
+    // Write back the complete acknowledge value, including the SGI source CPU.
+    GICInterface->EOIR = (uint32_t)irqn;
 
-  if ((irqn >= 0) && (irqn < (IRQn_ID_t)IRQ_GIC_LINE_COUNT)) {
-    GIC_EndInterrupt (irq);
-
-    if (irqn == 0) {
+    if (intid == 0U) {
       IRQ_ID0 = 0U;
     }
 
