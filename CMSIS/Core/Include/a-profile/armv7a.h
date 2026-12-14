@@ -528,7 +528,7 @@ typedef union
 #define CPACR_TRCDIS_Pos                 28U                                    /*!< \brief CPACR: TRCDIS Position */
 #define CPACR_TRCDIS_Msk                 (1UL << CPACR_TRCDIS_Pos)              /*!< \brief CPACR: TRCDIS Mask */
 
-#define CPACR_CP_Pos_(n)                 (n*2U)                                 /*!< \brief CPACR: CPn Position */
+#define CPACR_CP_Pos_(n)                 ((n) * 2U)                             /*!< \brief CPACR: CPn Position */
 #define CPACR_CP_Msk_(n)                 (3UL << CPACR_CP_Pos_(n))              /*!< \brief CPACR: CPn Mask */
 
 #define CPACR_CP_NA                      0U                                     /*!< \brief CPACR CPn field: Access denied. */
@@ -652,7 +652,7 @@ typedef union
 #define ISR_F_Msk                        (1UL << ISR_F_Pos)                     /*!< \brief ISR: F Mask */
 
 /* DACR Register */
-#define DACR_D_Pos_(n)                   (2U*n)                                 /*!< \brief DACR: Dn Position */
+#define DACR_D_Pos_(n)                   (2U * (n))                             /*!< \brief DACR: Dn Position */
 #define DACR_D_Msk_(n)                   (3UL << DACR_D_Pos_(n))                /*!< \brief DACR: Dn Mask */
 #define DACR_Dn_NOACCESS                 0U                                     /*!< \brief DACR Dn field: No access */
 #define DACR_Dn_CLIENT                   1U                                     /*!< \brief DACR Dn field: Client */
