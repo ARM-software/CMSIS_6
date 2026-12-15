@@ -407,14 +407,14 @@ typedef union
     __IOM uint32_t VICSOFTINT;          /*!< \brief Offset: 0x018 (R/W) Generates software interrupts */
     __OM  uint32_t VICSOFTINTCLEAR;     /*!< \brief Offset: 0x01C ( /W) Clears the corresponding bit in the VICSOFTINT Register */
     __IOM uint32_t VICPROTECTION;       /*!< \brief Offset: 0x020 (R/W) Enables or disables protected register access */
-    RESERVED(0:4, uint32_t)
+    RESERVED(0[3], uint32_t)
     __IOM uint32_t VICVECTADDR;         /*!< \brief Offset: 0x030 (R/W) Contains the ISR address of the currently active interrupt */
     __IOM uint32_t VICDEFVECTADDR;      /*!< \brief Offset: 0x034 (R/W) Contains the default ISR address */
-    RESERVED(1:50, uint32_t)
+    RESERVED(1[50], uint32_t)
     __IOM uint32_t VICVECTADDRx[16];    /*!< \brief Offset: 0x100 (R/W) Contain the ISR vector addresses */
-    RESERVED(2:30, uint32_t)
+    RESERVED(2[48], uint32_t)
     __IOM uint32_t VICVECTCNTLx[16];    /*!< \brief Offset: 0x200 (R/W) Select the interrupt source for the vectored interrupt */
-    RESERVED(3:872, uint32_t)
+    RESERVED(3[872], uint32_t)
     __IM  uint32_t VICPERIPHID0;        /*!< \brief Offset: 0xFE0 (R/ ) Peripheral Identification Register 0 */
     __IM  uint32_t VICPERIPHID1;        /*!< \brief Offset: 0xFE4 (R/ ) Peripheral Identification Register 1*/
     __IM  uint32_t VICPERIPHID2;        /*!< \brief Offset: 0xFE8 (R/ ) Peripheral Identification Register 2 */

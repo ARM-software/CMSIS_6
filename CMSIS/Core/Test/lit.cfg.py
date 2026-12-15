@@ -1145,7 +1145,7 @@ DEVICES = {
         'mcpu': 'cortex-r52',
         'mfpu': 'none',
         'mpu': True,
-        'features': ['armv7r', 'thumb-2', 'clz', 'ldrex', 'sat', 'dsp'],
+        'features': ['armv8r', 'thumb-2', 'clz', 'ldrex', 'sat', 'dsp'],
         'header': 'core_cr52.h',
         'defines': {
             '__CORTEX_R': '52',
