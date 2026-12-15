@@ -1,7 +1,7 @@
 function writeHeader() {
-    document.write('Version ad1ab558');
+    document.write('Version 545be6fd');
 };
 
 function writeFooter()  {
-    document.write('Generated on Mon Dec 14 2026 17:28:41 for CMSIS-DSP ad1ab558. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
+    document.write('Generated on Tue Dec 15 2026 10:57:04 for CMSIS-DSP 545be6fd. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
 };
