@@ -516,8 +516,8 @@ __STATIC_INLINE void GIC_ClearPendingIRQ(IRQn_Type IRQn)
   if (IRQn >= 16U) {
     GICDistributor->ICPENDR[IRQn / 32U] = 1U << (IRQn % 32U);
   } else {
-    // INTID 0-15 Software Generated Interrupt
-    GICDistributor->CPENDSGIR[IRQn / 4U] = 1U << ((IRQn % 4U) * 8U);
+    // Clear the selected SGI for all source CPUs on this interface.
+    GICDistributor->CPENDSGIR[IRQn / 4U] = 0xFFU << ((IRQn % 4U) * 8U);
   }
 }
 
