@@ -388,6 +388,8 @@ int32_t IRQ_SetMode (IRQn_ID_t irqn, uint32_t mode) {
         GIC_SetGroup ((IRQn_Type)irqn, secure);
       }
     }
+  } else {
+    status = -1;
   }
  
   return (status);
