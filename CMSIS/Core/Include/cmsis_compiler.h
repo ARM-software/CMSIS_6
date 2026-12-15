@@ -26,6 +26,15 @@
 #include <stdint.h>
 
 /*
+ * Stack pointer type: 32 bits in AArch32 state, pointer-width in AArch64 state.
+ */
+#if defined (__aarch64__)
+typedef uintptr_t __SP_Type;
+#else
+typedef uint32_t __SP_Type;
+#endif
+
+/*
  * Arm Compiler above 6.10.1 (armclang)
  */
 #if defined (__ARMCC_VERSION) && (__ARMCC_VERSION >= 6100100)

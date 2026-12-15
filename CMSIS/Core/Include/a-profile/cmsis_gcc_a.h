@@ -75,9 +75,9 @@ __STATIC_FORCEINLINE void __set_mode(uint32_t mode)
 /** \brief  Get Stack Pointer
     \return Stack Pointer value
  */
-__STATIC_FORCEINLINE uint32_t __get_SP(void)
+__STATIC_FORCEINLINE __SP_Type __get_SP(void)
 {
-  uint32_t result;
+  __SP_Type result;
   __ASM volatile("MOV  %0, sp" : "=r" (result) : : "memory");
   return result;
 }
@@ -85,7 +85,7 @@ __STATIC_FORCEINLINE uint32_t __get_SP(void)
 /** \brief  Set Stack Pointer
     \param [in]    stack  Stack Pointer value to set
  */
-__STATIC_FORCEINLINE void __set_SP(uint32_t stack)
+__STATIC_FORCEINLINE void __set_SP(__SP_Type stack)
 {
   __ASM volatile("MOV  sp, %0" : : "r" (stack) : "memory");
 }

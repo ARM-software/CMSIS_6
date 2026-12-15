@@ -305,6 +305,10 @@ The individual register bits have the following meaning:
 
 Consider using \ref __get_CPSR and \ref __set_CPSR for accessing this register.
 
+\note The CPSR only exists in AArch32 state. \c __get_CPSR(), \c __set_CPSR(),
+\c __get_mode(), and \c __set_mode() are available only in AArch32 builds.
+AArch64 code accesses the process state through \c PSTATE or \c SPSR_ELn.
+
 @{
 */
 
@@ -312,10 +316,12 @@ Consider using \ref __get_CPSR and \ref __set_CPSR for accessing this register.
 \fn __STATIC_FORCEINLINE  uint32_t __get_CPSR(void)
 \details
 	This function returns the content of the \ref CMSIS_CPSR.
+	It is available only in AArch32 state.
 
 \fn __STATIC_FORCEINLINE void __set_CPSR(uint32_t cpsr)
 \details
 	This function assigns the given value to the \ref CMSIS_CPSR.
+	It is available only in AArch32 state.
 
 \struct CPSR_Type
 \brief Bit field declaration for CPSR layout.
@@ -570,16 +576,21 @@ indicates how the state of these extensions is recorded.
 
 Consider \ref __get_FPEXC and \ref __set_FPEXC to access this register.
 
+\note The FPEXC only exists in AArch32 state. \c __get_FPEXC() and
+\c __set_FPEXC() are available only in AArch32 builds.
+
 @{
 */
 /**
 \fn __STATIC_INLINE uint32_t __get_FPEXC(void)
 \details
   This function returns the current value of the \ref CMSIS_FPEXC.
+  It is available only in AArch32 state.
 
 \fn __STATIC_INLINE void __set_FPEXC(uint32_t fpexc)
 \details
   This function assigns the given value to the \ref CMSIS_FPEXC.
+  It is available only in AArch32 state.
 */
 
 /** @} */
@@ -912,7 +923,7 @@ Consider using \ref PL1_timer_functions for controlling the PL1 Timer instead.
 \ingroup CMSIS_core_register
 \brief The processor uses SP as a pointer to the active stack.
 \details
-The Stack Pointer is banked per processor mode. Accessing the
+In AArch32 state, the Stack Pointer is banked per processor mode. Accessing the
 active stack pointer actually returns/modifies the stack pointer
 of the current processor execution mode.
 
@@ -927,19 +938,31 @@ of the current processor execution mode.
 | IRQ         | SP_irq    |
 | FIQ         | SP_fiq    |
 
-Consider \ref __set_SP and \ref __set_SP_usr to access this register.
+In AArch64 state, a single 64-bit Stack Pointer (SP) is used.
+
+Consider \ref __get_SP, \ref __set_SP, and \ref __set_SP_usr to access this register.
+
+\note \c __get_SP() and \c __set_SP() are available in both execution states
+and use \c __SP_Type, which resolves to \c uint32_t in AArch32 state and
+\c uintptr_t in AArch64 state so that the 64-bit stack pointer is preserved.
+\c __get_SP_usr() and \c __set_SP_usr() are available only in AArch32 state.
 
 @{
 */
 
 /**
-\fn __STATIC_FORCEINLINE void __set_SP(uint32_t stack)
+\fn __STATIC_FORCEINLINE __SP_Type __get_SP(void)
 \details
-  This function assigns the given value to the current stack pointer.
+  This function returns the current stack pointer as \c __SP_Type.
+
+\fn __STATIC_FORCEINLINE void __set_SP(__SP_Type stack)
+\details
+  This function assigns the given \c __SP_Type value to the current stack pointer.
 
 \fn __STATIC_FORCEINLINE void __set_SP_usr(uint32_t topOfProcStack)
 \details
   This function assigns the given value to the User/System Stack Pointer (SP_usr).
+  It is available only in AArch32 state.
 */
 
 /** @} */
