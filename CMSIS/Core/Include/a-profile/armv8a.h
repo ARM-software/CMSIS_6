@@ -501,7 +501,7 @@ typedef union
 #define MPIDR_MT_MASK      (0x1ULL)
 #define MPIDR_MT_SHIFT	    (24ULL)
 
-#define MPIDR_SUPPORT_MT(mpidr) ((mpidr >> MPIDR_MT_SHIFT) & MPIDR_MT_MASK)
+#define MPIDR_SUPPORT_MT(mpidr) (((mpidr) >> MPIDR_MT_SHIFT) & MPIDR_MT_MASK)
 
 
 #define MPIDR_TO_AFF_LEVEL(mpidr, aff_level) (((mpidr) >> MPIDR_AFF##aff_level##_SHIFT) & MPIDR_AFFLVL_MASK)
