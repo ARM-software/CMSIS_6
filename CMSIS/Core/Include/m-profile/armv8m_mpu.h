@@ -107,7 +107,7 @@
 #define ARM_MPU_ATTR(O, I) ((((O) & 0xFU) << 4U) | ((((O) & 0xFU) != 0U) ? ((I) & 0xFU) : (((I) & 0x3U) << 2U)))
 
 /* \brief Specifies MAIR_ATTR number */
-#define MAIR_ATTR(x)       ((x > 7 || x < 0) ? 0 : x)
+#define MAIR_ATTR(x)       (((x) > 7 || (x) < 0) ? 0 : (x))
 
 /**
  * Shareability
