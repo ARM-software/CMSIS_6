@@ -350,7 +350,7 @@ __WEAK int32_t IRQ_SetPending (IRQn_ID_t irqn) {
 __WEAK uint32_t IRQ_GetPending (IRQn_ID_t irqn) {
   uint32_t pending;
 
-  if ((irqn >= 16) && (irqn < (IRQn_ID_t)IRQ_GIC_LINE_COUNT)) {
+  if ((irqn >= 0) && (irqn < (IRQn_ID_t)IRQ_GIC_LINE_COUNT)) {
     pending = GIC_GetPendingIRQ ((IRQn_Type)irqn);
   } else {
     pending = 0U;
@@ -364,7 +364,7 @@ __WEAK uint32_t IRQ_GetPending (IRQn_ID_t irqn) {
 __WEAK int32_t IRQ_ClearPending (IRQn_ID_t irqn) {
   int32_t status;
 
-  if ((irqn >= 16) && (irqn < (IRQn_ID_t)IRQ_GIC_LINE_COUNT)) {
+  if ((irqn >= 0) && (irqn < (IRQn_ID_t)IRQ_GIC_LINE_COUNT)) {
     GIC_ClearPendingIRQ ((IRQn_Type)irqn);
     status = 0;
   } else {
