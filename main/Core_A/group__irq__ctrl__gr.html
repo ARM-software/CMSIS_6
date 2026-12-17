@@ -429,7 +429,7 @@ Functions</h2></td></tr>
 <div class="fragment"><div class="line">int32_t <a class="code hl_function" href="group__irq__ctrl__gr.html#gaad6b03f73b3d3ea2ccbb122484e8bd36">IRQ_ClearPending</a> (<a class="code hl_typedef" href="irq__ctrl_8h.html#ac62964c04a7fed2c84aeea9e34f415e2">IRQn_ID_t</a> irqn) {</div>
 <div class="line">  int32_t status;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordflow">if</span> ((irqn &gt;= 16) &amp;&amp; (irqn &lt; IRQ_GIC_LINE_COUNT)) {</div>
+<div class="line">  <span class="keywordflow">if</span> ((irqn &gt;= 0) &amp;&amp; (irqn &lt; IRQ_GIC_LINE_COUNT)) {</div>
 <div class="line">    GIC_ClearPendingIRQ ((<a class="code hl_enumeration" href="group__irq__ctrl__gr.html#ga7e1129cd8a196f4284d41db3e82ad5c8">IRQn_Type</a>)irqn);</div>
 <div class="line">    status = 0;</div>
 <div class="line">  } <span class="keywordflow">else</span> {</div>
@@ -805,7 +805,7 @@ Functions</h2></td></tr>
 <div class="fragment"><div class="line">uint32_t <a class="code hl_function" href="group__irq__ctrl__gr.html#gaa399f9169f136b3930f0d50247aa22fc">IRQ_GetPending</a> (<a class="code hl_typedef" href="irq__ctrl_8h.html#ac62964c04a7fed2c84aeea9e34f415e2">IRQn_ID_t</a> irqn) {</div>
 <div class="line">  uint32_t pending;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordflow">if</span> ((irqn &gt;= 16) &amp;&amp; (irqn &lt; IRQ_GIC_LINE_COUNT)) {</div>
+<div class="line">  <span class="keywordflow">if</span> ((irqn &gt;= 0) &amp;&amp; (irqn &lt; IRQ_GIC_LINE_COUNT)) {</div>
 <div class="line">    pending = GIC_GetPendingIRQ ((<a class="code hl_enumeration" href="group__irq__ctrl__gr.html#ga7e1129cd8a196f4284d41db3e82ad5c8">IRQn_Type</a>)irqn);</div>
 <div class="line">  } <span class="keywordflow">else</span> {</div>
 <div class="line">    pending = 0U;</div>
