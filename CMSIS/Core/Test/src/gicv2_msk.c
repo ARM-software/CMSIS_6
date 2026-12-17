@@ -22,3 +22,56 @@ _Static_assert(GICDistributor_IROUTER_Aff3(1U) == (1ULL << GICDistributor_IROUTE
 // The TYPER accessor must use its own mask, not one from another register.
 _Static_assert(GICDistributor_TYPER_ITLinesNumber(0xFFFFFFFFU) == 0x1FU,
                "GICDistributor_TYPER_ITLinesNumber must use ITLinesNumber_Msk");
+
+// GICv2 interrupt IDs are 10 bits wide. The CPU interface registers that
+// report or acknowledge an interrupt use the same field, so their masks must
+// not include the CPUID and reserved bits above it.
+CHECK_MSK(GICInterface_IAR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_EOIR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_HPPIR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_AIAR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_AEOIR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_AHPPIR_INTID, 0x3FFUL);
+CHECK_MSK(GICInterface_DIR_INTID, 0x3FFUL);
+
+// CPUID occupies bits 12:10 in the interrupt status, acknowledge, end of
+// interrupt and deactivate registers, including the aliased views.
+CHECK_MSK(GICInterface_IAR_CPUID, 0x7UL);
+CHECK_MSK(GICInterface_EOIR_CPUID, 0x7UL);
+CHECK_MSK(GICInterface_HPPIR_CPUID, 0x7UL);
+CHECK_MSK(GICInterface_AIAR_CPUID, 0x7UL);
+CHECK_MSK(GICInterface_AEOIR_CPUID, 0x7UL);
+CHECK_MSK(GICInterface_AHPPIR_CPUID, 0x7UL);
+CHECK_MSK(GICInterface_DIR_CPUID, 0x7UL);
+
+// Accessors must drop the CPUID field (bits 10..12) and reserved bits,
+// leaving only the interrupt ID, while the CPUID accessor positions and
+// masks the CPUID field value.
+_Static_assert(GICInterface_IAR_INTID(0xFFFFFFFFU) == 0x3FFU,
+               "GICInterface_IAR_INTID must return only the interrupt ID");
+_Static_assert(GICInterface_HPPIR_INTID(0xFFFFFFFFU) == 0x3FFU,
+               "GICInterface_HPPIR_INTID must return only the interrupt ID");
+_Static_assert(GICInterface_IAR_INTID(0x1C2AU) == 0x02AU,
+               "GICInterface_IAR_INTID must exclude CPUID");
+_Static_assert((0x1C2AU & GICInterface_IAR_CPUID_Msk) >> GICInterface_IAR_CPUID_Pos == 7U,
+               "GICInterface_IAR_CPUID_Msk must select bits 12:10");
+_Static_assert((0x1C2AU & GICInterface_HPPIR_CPUID_Msk) >> GICInterface_HPPIR_CPUID_Pos == 7U,
+               "GICInterface_HPPIR_CPUID_Msk must select bits 12:10");
+_Static_assert((GICInterface_IAR_INTID_Msk & GICInterface_IAR_CPUID_Msk) == 0U,
+               "GICInterface_IAR INTID and CPUID masks must not overlap");
+
+#define CHECK_CPUID(reg) \
+  _Static_assert(GICInterface_##reg##_CPUID(5U) == (5U << GICInterface_##reg##_CPUID_Pos), \
+                 "GICInterface_" #reg "_CPUID must place the CPUID field at bits 12:10"); \
+  _Static_assert(GICInterface_##reg##_CPUID(0xFFFFFFFFU) == (0x7U << GICInterface_##reg##_CPUID_Pos), \
+                 "GICInterface_" #reg "_CPUID must mask the CPUID field"); \
+  _Static_assert(GICInterface_##reg##_INTID(0xFFFFFFFFU) == 0x3FFU, \
+                 "GICInterface_" #reg "_INTID must return only the interrupt ID")
+
+CHECK_CPUID(IAR);
+CHECK_CPUID(EOIR);
+CHECK_CPUID(HPPIR);
+CHECK_CPUID(AIAR);
+CHECK_CPUID(AEOIR);
+CHECK_CPUID(AHPPIR);
+CHECK_CPUID(DIR);

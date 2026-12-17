@@ -280,16 +280,18 @@ includes control of the end of interrupt (EOI) behavior.
 
 | Bits    | Name          | Function                                                       |
 | :------ | :------------ | :------------------------------------------------------------- |
-| [31:24] | -             | Reserved.                                                      |
-| [23:0]  | INTID         | The interrupt number of the signaled interrupt.                |
+| [31:13] | -             | Reserved.                                                      |
+| [12:10] | CPUID         | On a multiprocessor implementation this identifies the processor that generated the interrupt |
+|  [9:0]  | INTID         | The interrupt number of the signaled interrupt.                |
 
 \var __OM uint32_t GICInterface_Type::EOIR
 \details CPU Interface End Of Interrupt Register
 
 | Bits    | Name          | Function                                                       |
 | :------ | :------------ | :------------------------------------------------------------- |
-| [31:24] | -             | Reserved.                                                      |
-| [23:0]  | INTID         | The interrupt number of the finished interrupt.                |
+| [31:13] | -             | Reserved.                                                      |
+| [12:10] | CPUID         | On a multiprocessor implementation this identifies the processor that generated the interrupt |
+|  [9:0]  | INTID         | The interrupt number of the finished interrupt.                |
  
  \var __IM uint32_t GICInterface_Type::HPPIR
 \details CPU Interface Highest Priority Pending Interrupt Register
@@ -359,8 +361,9 @@ for details.
 
 | Bits    | Name  | Function                                                       |
 | :------ | :---- | :------------------------------------------------------------- |
-| [31:24] | -     | Reserved.                                                      |
-| [23:0]  | INTID | The INTID of the interrupt to be disabled.                     |
+| [31:13] | -     | Reserved.                                                      |
+| [12:10] | CPUID | On a multiprocessor implementation this identifies the processor that generated the interrupt |
+|  [9:0]  | INTID | The INTID of the interrupt to be deactivated.                  |
 
 \var __IOM uint32_t GICInterface_Type::NSAPR[4]
 \details CPU Interface Non-secure Active Priorities Registers
