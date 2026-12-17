@@ -554,18 +554,18 @@
       <arglist>(uint32_t mode)</arglist>
     </member>
     <member kind="function">
-      <type>__STATIC_FORCEINLINE uint32_t</type>
+      <type>__STATIC_FORCEINLINE __SP_Type</type>
       <name>__get_SP</name>
       <anchorfile>group__CMSIS__Core__RegAccFunctions.html</anchorfile>
-      <anchor>gaebea89632181454327b3dc0cf29ec358</anchor>
+      <anchor>ga37837c10ccaf43ef067983e409f22079</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
       <type>__STATIC_FORCEINLINE void</type>
       <name>__set_SP</name>
       <anchorfile>group__CMSIS__Core__RegAccFunctions.html</anchorfile>
-      <anchor>ga6d25d5770874bf1c824f892739bfdf41</anchor>
-      <arglist>(uint32_t stack)</arglist>
+      <anchor>gac86b78ecf59f4b34f8099952bc1463a2</anchor>
+      <arglist>(__SP_Type stack)</arglist>
     </member>
     <member kind="function">
       <type>__STATIC_FORCEINLINE uint32_t</type>
@@ -1594,18 +1594,18 @@
       <arglist>(uint32_t mode)</arglist>
     </member>
     <member kind="function">
-      <type>__STATIC_FORCEINLINE uint32_t</type>
+      <type>__STATIC_FORCEINLINE __SP_Type</type>
       <name>__get_SP</name>
       <anchorfile>group__CMSIS__Core__RegAccFunctions.html</anchorfile>
-      <anchor>gaebea89632181454327b3dc0cf29ec358</anchor>
+      <anchor>ga37837c10ccaf43ef067983e409f22079</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
       <type>__STATIC_FORCEINLINE void</type>
       <name>__set_SP</name>
       <anchorfile>group__CMSIS__Core__RegAccFunctions.html</anchorfile>
-      <anchor>ga6d25d5770874bf1c824f892739bfdf41</anchor>
-      <arglist>(uint32_t stack)</arglist>
+      <anchor>gac86b78ecf59f4b34f8099952bc1463a2</anchor>
+      <arglist>(__SP_Type stack)</arglist>
     </member>
     <member kind="function">
       <type>__STATIC_FORCEINLINE uint32_t</type>

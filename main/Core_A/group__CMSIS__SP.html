@@ -131,7 +131,7 @@ $(document).ready(function(){initNavTree('group__CMSIS__SP.html',''); initResiza
 <p>The processor uses SP as a pointer to the active stack.  
 </p>
 <p>The processor uses SP as a pointer to the active stack. </p>
-<p>The Stack Pointer is banked per processor mode. Accessing the active stack pointer actually returns/modifies the stack pointer of the current processor execution mode.</p>
+<p>In AArch32 state, the Stack Pointer is banked per processor mode. Accessing the active stack pointer actually returns/modifies the stack pointer of the current processor execution mode.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Mode   </th><th class="markdownTableHeadLeft">Actual SP    </th></tr>
@@ -152,7 +152,9 @@ $(document).ready(function(){initNavTree('group__CMSIS__SP.html',''); initResiza
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">FIQ   </td><td class="markdownTableBodyLeft">SP_fiq   </td></tr>
 </table>
-<p>Consider <a class="el" href="group__CMSIS__Core__RegAccFunctions.html#ga6d25d5770874bf1c824f892739bfdf41">__set_SP</a> and <a class="el" href="group__CMSIS__Core__RegAccFunctions.html#gaabb67304694380b52a86cdc77efdfbf9">__set_SP_usr</a> to access this register. </p>
+<p>In AArch64 state, a single 64-bit Stack Pointer (SP) is used.</p>
+<p>Consider <a class="el" href="group__CMSIS__Core__RegAccFunctions.html#ga37837c10ccaf43ef067983e409f22079">__get_SP</a>, <a class="el" href="group__CMSIS__Core__RegAccFunctions.html#gac86b78ecf59f4b34f8099952bc1463a2">__set_SP</a>, and <a class="el" href="group__CMSIS__Core__RegAccFunctions.html#gaabb67304694380b52a86cdc77efdfbf9">__set_SP_usr</a> to access this register.</p>
+<dl class="section note"><dt>Note</dt><dd><code><a class="el" href="group__CMSIS__Core__RegAccFunctions.html#ga37837c10ccaf43ef067983e409f22079" title="Get Stack Pointer.">__get_SP()</a></code> and <code><a class="el" href="group__CMSIS__Core__RegAccFunctions.html#gac86b78ecf59f4b34f8099952bc1463a2" title="Set Stack Pointer.">__set_SP()</a></code> are available in both execution states and use <code>__SP_Type</code>, which resolves to <code>uint32_t</code> in AArch32 state and <code>uintptr_t</code> in AArch64 state so that the 64-bit stack pointer is preserved. <code><a class="el" href="group__CMSIS__Core__RegAccFunctions.html#ga7009688fca7a35b5e3ba6cf11cc74869" title="Get USR/SYS Stack Pointer.">__get_SP_usr()</a></code> and <code><a class="el" href="group__CMSIS__Core__RegAccFunctions.html#gaabb67304694380b52a86cdc77efdfbf9" title="Set USR/SYS Stack Pointer.">__set_SP_usr()</a></code> are available only in AArch32 state. </dd></dl>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
