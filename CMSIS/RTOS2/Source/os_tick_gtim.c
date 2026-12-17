@@ -48,21 +48,26 @@ static uint32_t GTIM_Load;
 // Setup OS Tick.
 int32_t OS_Tick_Setup (uint32_t freq, IRQHandler_t handler) {
   uint32_t prio, bits;
+  uint32_t clock;
 
   if (freq == 0U) {
     return (-1);
   }
 
-  GTIM_PendIRQ = 0U;
-
   // Get timer clock
 #ifdef SCTR_BASE
-  GTIM_Clock = *(uint32_t*)(SCTR_BASE+0x20);
+  clock = *(uint32_t*)(SCTR_BASE+0x20);
 #else
   // FVP REFCLK CNTControl 100MHz
-  GTIM_Clock = 100000000UL;
+  clock = 100000000UL;
 #endif
 
+  if (freq > clock) {
+    return (-1);
+  }
+
+  GTIM_PendIRQ = 0U;
+  GTIM_Clock = clock;
   PL1_SetCounterFrequency(GTIM_Clock);
 
   // Calculate load value
