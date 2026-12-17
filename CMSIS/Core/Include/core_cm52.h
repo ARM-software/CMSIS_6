@@ -2171,7 +2171,7 @@ typedef struct
 
 /** \brief TPIU DEVTYPE Register Definitions */
 #define TPIU_DEVTYPE_SubType_Pos            4U                                         /*!< TPIU DEVTYPE: SubType Position */
-#define TPIU_DEVTYPE_SubType_Msk           (0xFUL /*<< TPIU_DEVTYPE_SubType_Pos*/)     /*!< TPIU DEVTYPE: SubType Mask */
+#define TPIU_DEVTYPE_SubType_Msk           (0xFUL << TPIU_DEVTYPE_SubType_Pos)       /*!< TPIU DEVTYPE: SubType Mask */
 
 #define TPIU_DEVTYPE_MajorType_Pos          0U                                         /*!< TPIU DEVTYPE: MajorType Position */
 #define TPIU_DEVTYPE_MajorType_Msk         (0xFUL << TPIU_DEVTYPE_MajorType_Pos)       /*!< TPIU DEVTYPE: MajorType Mask */
