@@ -2019,7 +2019,7 @@ __STATIC_INLINE void MMU_TTPage4k(uint32_t *ttb, uint32_t base_address, uint32_t
   uint32_t i;
 
   offset = base_address >> 20;
-  entry  = ((int)ttb_l2 & 0xFFFFFC00) | descriptor_l1;
+  entry  = ((uint32_t)ttb_l2 & 0xFFFFFC00U) | descriptor_l1;
 
   //4 bytes aligned
   ttb += offset;
@@ -2055,7 +2055,7 @@ __STATIC_INLINE void MMU_TTPage64k(uint32_t *ttb, uint32_t base_address, uint32_
 
 
   offset = base_address >> 20;
-  entry  = ((int)ttb_l2 & 0xFFFFFC00) | descriptor_l1;
+  entry  = ((uint32_t)ttb_l2 & 0xFFFFFC00U) | descriptor_l1;
 
   //4 bytes aligned
   ttb += offset;
@@ -2084,7 +2084,7 @@ __STATIC_INLINE void MMU_Enable(void)
   // Set M bit 0 to enable the MMU
   // Set AFE bit to enable simplified access permissions model
   // Clear TRE bit to disable TEX remap and A bit to disable strict alignment fault checking
-  __set_SCTLR( (__get_SCTLR() & ~(1 << 28) & ~(1 << 1)) | 1 | (1 << 29));
+  __set_SCTLR( (__get_SCTLR() & ~(1U << 28) & ~(1U << 1)) | 1U | (1U << 29));
   __ISB();
 }
 
@@ -2093,7 +2093,7 @@ __STATIC_INLINE void MMU_Enable(void)
 __STATIC_INLINE void MMU_Disable(void)
 {
   // Clear M bit 0 to disable the MMU
-  __set_SCTLR( __get_SCTLR() & ~1);
+  __set_SCTLR( __get_SCTLR() & ~1U);
   __ISB();
 }
 
