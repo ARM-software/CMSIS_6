@@ -1,7 +1,7 @@
 function writeHeader() {
-    document.write('Version 6.4.1-dev49');
+    document.write('Version 6.4.1-dev50');
 };
 
 function writeFooter()  {
-    document.write('Generated on Thu Dec 17 2026 10:38:07 for CMSIS 6.4.1-dev49+g5485a51. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
+    document.write('Generated on Fri Dec 18 2026 08:27:24 for CMSIS 6.4.1-dev50+gd6f390a. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
 };
