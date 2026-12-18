@@ -132,7 +132,7 @@ all calls to this functions, no additional function implementation is generated 
 \\ Get Interrupt Vector
 __STATIC_INLINE uint32_t NVIC_GetVector(IRQn_Type IRQn)
 {
-    const uint32_t *vectors = (const uint32_t *) ((uintptr_t) SCB->VTOR);
+    const uint32_t *const vectors = (const uint32_t *) ((uintptr_t) SCB->VTOR);
     return vectors[(int32_t)IRQn + NVIC_USER_IRQ_OFFSET];
 }
 \endcode
@@ -155,7 +155,7 @@ For compilers that do not allow to force function inlining, the macro maps to \r
 \\ Get Interrupt Vector
 __STATIC_FORCEINLINE uint32_t NVIC_GetVector(IRQn_Type IRQn)
 {
-    const uint32_t *vectors = (const uint32_t *) ((uintptr_t) SCB->VTOR);
+    const uint32_t *const vectors = (const uint32_t *) ((uintptr_t) SCB->VTOR);
     return vectors[(int32_t)IRQn + NVIC_USER_IRQ_OFFSET];
 }
 \endcode

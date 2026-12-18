@@ -874,7 +874,7 @@ __STATIC_INLINE void NVIC_DecodePriority (uint32_t Priority, uint32_t PriorityGr
 __STATIC_INLINE void __NVIC_SetVector(IRQn_Type IRQn, uint32_t vector)
 {
   /* Avoid null pointer arithmetic by using the first external interrupt entry. */
-  uint32_t *vectors = (uint32_t *)(NVIC_USER_IRQ_OFFSET << 2);
+  uint32_t *const vectors = (uint32_t *)(NVIC_USER_IRQ_OFFSET << 2);
   *(vectors + (int32_t)IRQn) = vector;
   /* ARM Application Note 321 states that the M1 does not require the architectural barrier */
 }
@@ -891,7 +891,7 @@ __STATIC_INLINE void __NVIC_SetVector(IRQn_Type IRQn, uint32_t vector)
 __STATIC_INLINE uint32_t __NVIC_GetVector(IRQn_Type IRQn)
 {
   /* Avoid null pointer arithmetic by using the first external interrupt entry. */
-  const uint32_t *vectors = (const uint32_t *)(NVIC_USER_IRQ_OFFSET << 2);
+  const uint32_t *const vectors = (const uint32_t *)(NVIC_USER_IRQ_OFFSET << 2);
   return *(vectors + (int32_t)IRQn);
 }
 
