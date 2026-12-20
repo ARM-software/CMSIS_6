@@ -185,7 +185,11 @@
 #endif
 
 #include "cmsis_compiler.h"               /* CMSIS compiler specific defines */
-#include "armv8a_cp15.h"
+#if defined (__aarch64__)
+  #include "armv8a_cp15.h"
+#else
+  #include "armv7a_cp15.h"
+#endif
 
 #ifdef __cplusplus
 }
@@ -526,6 +530,7 @@ typedef union
  
 /* ##########################  L1 Cache functions  ################################# */
 
+#if defined (__aarch64__)
 /** \brief Enable Caches by setting I and C bits in SCTLR register.
 */
 __STATIC_FORCEINLINE void L1C_EnableCaches(void) {
@@ -539,6 +544,7 @@ __STATIC_FORCEINLINE void L1C_DisableCaches(void) {
   __set_SCTLR_EL3( __get_SCTLR_EL3() & (~SCTLR_I_Msk) & (~SCTLR_C_Msk));
   __ISB();
 }
+#endif
 
 /** \brief  Enable Branch Prediction by setting Z bit in SCTLR register.
 */
@@ -558,6 +564,7 @@ __STATIC_FORCEINLINE void L1C_InvalidateBTAC(void) {
 
 }
 
+#if defined (__aarch64__)
 /** \brief  Invalidate the whole instruction cache
 */
 __STATIC_FORCEINLINE void L1C_InvalidateICacheAll(void) {
@@ -569,6 +576,9 @@ __STATIC_FORCEINLINE void L1C_InvalidateICacheAll(void) {
 __STATIC_FORCEINLINE void L1C_InvalidateDCacheAll(void) {
 
 }
+#else
+#include "l1_cache.h"
+#endif
 
 
 /* ##########################  L2 Cache functions  ################################# */
@@ -588,8 +598,9 @@ __STATIC_INLINE void L2C_Enable(void)
 #endif
 
 /* ##########################  GIC functions  ###################################### */
-#if (__GIC_PRESENT == 1U) || defined(DOXYGEN)
-
+#if (defined(__GIC_PRESENT) && (__GIC_PRESENT == 1U)) || \
+    defined(DOXYGEN)
+  #include "gicv2.h"
 #endif
 
 /* ##########################  Generic Timer functions  ############################ */
@@ -603,7 +614,11 @@ __STATIC_INLINE void L2C_Enable(void)
 */
 __STATIC_INLINE void MMU_Enable(void)
 {
+#if defined (__aarch64__)
   __set_SCTLR_EL3( __get_SCTLR_EL3() | SCTLR_M_Msk);
+#else
+  __set_SCTLR( __get_SCTLR() | SCTLR_M_Msk);
+#endif
   __ISB();
 }
 
@@ -611,7 +626,11 @@ __STATIC_INLINE void MMU_Enable(void)
 */
 __STATIC_INLINE void MMU_Disable(void)
 {
+#if defined (__aarch64__)
   __set_SCTLR_EL3( __get_SCTLR_EL3() & (~SCTLR_M_Msk));
+#else
+  __set_SCTLR( __get_SCTLR() & (~SCTLR_M_Msk));
+#endif
   __ISB();
 }
 
@@ -620,10 +639,16 @@ __STATIC_INLINE void MMU_Disable(void)
 
 __STATIC_INLINE void MMU_InvalidateTLB(void)
 {
+#if defined (__aarch64__)
   __DSB();
   __ASM volatile("tlbi vmalle1is");
   __DSB();
   __ISB();
+#else
+  __set_TLBIALL(0);
+  __DSB();
+  __ISB();
+#endif
 }
 
 
@@ -631,6 +656,7 @@ __STATIC_INLINE void MMU_InvalidateTLB(void)
 /** \brief  Enable Floating Point Unit */
 __STATIC_INLINE void __FPU_Enable(void)
 {
+#if defined (__aarch64__)
   uint32_t temp=0;
   __ASM volatile
   (
@@ -652,6 +678,64 @@ __STATIC_INLINE void __FPU_Enable(void)
 
     : : "r"(temp): "cc"
   );
+#else
+  // Permit access to VFP/NEON, registers by modifying CPACR
+  const uint32_t cpacr = __get_CPACR();
+  __set_CPACR(cpacr | 0x00F00000u);
+  __ISB();
+
+  // Enable VFP/NEON
+  const uint32_t fpexc = __get_FPEXC();
+  __set_FPEXC(fpexc | 0x40000000u);
+
+  __ASM volatile(
+    // Initialise VFP/NEON registers to 0
+    "        MOV     R2,#0             \n"
+
+    // Initialise D16 registers to 0
+    "        VMOV    D0, R2,R2         \n"
+    "        VMOV    D1, R2,R2         \n"
+    "        VMOV    D2, R2,R2         \n"
+    "        VMOV    D3, R2,R2         \n"
+    "        VMOV    D4, R2,R2         \n"
+    "        VMOV    D5, R2,R2         \n"
+    "        VMOV    D6, R2,R2         \n"
+    "        VMOV    D7, R2,R2         \n"
+    "        VMOV    D8, R2,R2         \n"
+    "        VMOV    D9, R2,R2         \n"
+    "        VMOV    D10,R2,R2         \n"
+    "        VMOV    D11,R2,R2         \n"
+    "        VMOV    D12,R2,R2         \n"
+    "        VMOV    D13,R2,R2         \n"
+    "        VMOV    D14,R2,R2         \n"
+    "        VMOV    D15,R2,R2         \n"
+
+#if (defined(__ARM_NEON) && (__ARM_NEON == 1))
+    // Initialise D32 registers to 0
+    "        VMOV    D16,R2,R2         \n"
+    "        VMOV    D17,R2,R2         \n"
+    "        VMOV    D18,R2,R2         \n"
+    "        VMOV    D19,R2,R2         \n"
+    "        VMOV    D20,R2,R2         \n"
+    "        VMOV    D21,R2,R2         \n"
+    "        VMOV    D22,R2,R2         \n"
+    "        VMOV    D23,R2,R2         \n"
+    "        VMOV    D24,R2,R2         \n"
+    "        VMOV    D25,R2,R2         \n"
+    "        VMOV    D26,R2,R2         \n"
+    "        VMOV    D27,R2,R2         \n"
+    "        VMOV    D28,R2,R2         \n"
+    "        VMOV    D29,R2,R2         \n"
+    "        VMOV    D30,R2,R2         \n"
+    "        VMOV    D31,R2,R2         \n"
+#endif
+    : : : "cc", "r2"
+  );
+
+  // Initialise FPSCR to a known state
+  const uint32_t fpscr = __get_FPSCR();
+  __set_FPSCR(fpscr & 0x00086060ul);
+#endif
 }
 
 #ifdef __cplusplus
