@@ -38,18 +38,19 @@ static uint8_t PTIM_PendIRQ;        // Timer interrupt pending flag
 
 // Setup OS Tick.
 int32_t OS_Tick_Setup (uint32_t freq, IRQHandler_t handler) {
+  uint32_t clock = SystemCoreClock;
   uint32_t load;
   uint32_t prio;
   uint32_t bits;
 
-  if (freq == 0U) {
+  if ((freq == 0U) || (freq > clock)) {
     return (-1);
   }
 
   PTIM_PendIRQ = 0U;
 
   // Private Timer runs with the system frequency
-  load = (SystemCoreClock / freq) - 1U;
+  load = (clock / freq) - 1U;
 
   // Disable Private Timer and set load value
   PTIM_SetControl   (0U);
