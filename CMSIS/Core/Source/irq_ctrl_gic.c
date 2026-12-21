@@ -160,6 +160,7 @@ __WEAK int32_t IRQ_SetMode (IRQn_ID_t irqn, uint32_t mode) {
   uint32_t val;
   uint8_t cfg;
   uint8_t secure;
+  uint8_t security_extensions;
   uint8_t cpu;
   int32_t status = 0;
 
@@ -191,19 +192,21 @@ __WEAK int32_t IRQ_SetMode (IRQn_ID_t irqn, uint32_t mode) {
     // Check interrupt domain
     val = mode & IRQ_MODE_DOMAIN_Msk;
 
+    // Check security extensions support
+    if ((GIC_DistributorInfo() & (1UL << 10U)) != 0U) {
+      security_extensions = 1U;
+    } else {
+      security_extensions = 0U;
+    }
+
     if (val == IRQ_MODE_DOMAIN_NONSECURE) {
       secure = 0U;
+    } else if (security_extensions != 0U) {
+      // Security extensions are supported
+      secure = 1U;
     } else {
-      // Check security extensions support
-      val = GIC_DistributorInfo() & (1UL << 10U);
-
-      if (val != 0U) {
-        // Security extensions are supported
-        secure = 1U;
-      } else {
-        secure = 0U;
-        status = -1;
-      }
+      secure = 0U;
+      status = -1;
     }
 
     // Check interrupt CPU targets
@@ -220,8 +223,9 @@ __WEAK int32_t IRQ_SetMode (IRQn_ID_t irqn, uint32_t mode) {
       GIC_SetConfiguration((IRQn_Type)irqn, cfg);
       GIC_SetTarget       ((IRQn_Type)irqn, cpu);
 
-      if (secure != 0U) {
-        GIC_SetGroup ((IRQn_Type)irqn, secure);
+      if (security_extensions != 0U) {
+        // Map Secure domain to Group 0 and Non-secure domain to Group 1
+        GIC_SetGroup ((IRQn_Type)irqn, (secure != 0U) ? 0U : 1U);
       }
     }
   } else {
@@ -256,6 +260,14 @@ __WEAK uint32_t IRQ_GetMode (IRQn_ID_t irqn) {
     }
     // Get interrupt CPU targets
     mode |= GIC_GetTarget ((IRQn_Type)irqn) << IRQ_MODE_CPU_Pos;
+
+    // Get interrupt security group
+    if ((GIC_DistributorInfo() & (1UL << 10U)) != 0U) {
+      if (GIC_GetGroup((IRQn_Type)irqn) == 0U) {
+        // Group 0 corresponds to the Secure domain
+        mode |= IRQ_MODE_DOMAIN_SECURE;
+      }
+    }
 
   } else {
     mode = IRQ_MODE_ERROR;
