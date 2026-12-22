@@ -15,3 +15,12 @@ void disable_irq() {
     __disable_irq();
     // CHECK: {{(bx lr)|(pop {.*pc})}}
 }
+
+uint32_t disable_irq_get_state() {
+    // CHECK-LABEL: <disable_irq_get_state>:
+    // CHECK-THUMB: mrs {{r[0-9]+}}, primask
+    // CHECK-ARM: mrs {{r[0-9]+}}, apsr
+    // CHECK: cpsid i
+    // CHECK: {{(bx lr)|(pop {.*pc})}}
+    return __disable_irq();
+}
