@@ -38,6 +38,14 @@ void set_sp(void) {
     __set_SP(address);
 }
 
+uint32_t disable_irq_get_state(void) {
+    // OBJ-LABEL: <disable_irq_get_state>:
+    // OBJ: mrs x{{[0-9]+}}, DAIF
+    // OBJ: msr {{DAIFSet|daifset}}, #{{(0x)?2}}
+    // OBJ: ret
+    return __disable_irq();
+}
+
 // AArch32-only register access functions must not be declared in AArch64 builds.
 // PP: aarch64_a_profile_start
 // PP-NOT: __get_CPSR

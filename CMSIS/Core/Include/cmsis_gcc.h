@@ -809,14 +809,24 @@ __STATIC_FORCEINLINE void __enable_irq(void)
   \brief   Disable IRQ Interrupts
   \details Disables IRQ interrupts by setting special-purpose register PRIMASK.
            Can only be executed in Privileged modes.
+  \return  Previous state of PRIMASK (Cortex-M, 0 or 1) or the I bit of
+           CPSR/DAIF (A/R-profile, 0 or 0x80).
  */
-__STATIC_FORCEINLINE void __disable_irq(void)
+__STATIC_FORCEINLINE uint32_t __disable_irq(void)
 {
-  #if defined __aarch64__
-    __ASM volatile ("msr daifset, #2" : : : "memory");
+  uint32_t result;
+  #if defined (__aarch64__)
+    uint64_t daif;
+    __ASM volatile ("mrs %0, daif\n\tmsr daifset, #2" : "=r" (daif) : : "memory");
+    result = (uint32_t)(daif & 0x80U);
+  #elif (__ARM_ARCH_PROFILE == 'M')
+    __ASM volatile ("mrs %0, primask\n\tcpsid i" : "=r" (result) : : "memory");
+    result &= 0x1U;
   #else
-    __ASM volatile ("cpsid i" : : : "memory");
+    __ASM volatile ("mrs %0, cpsr\n\tcpsid i" : "=r" (result) : : "memory");
+    result &= 0x80U;
   #endif
+  return result;
 }
 
 #if (__ARM_ARCH_ISA_THUMB >= 2)

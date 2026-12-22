@@ -210,10 +210,33 @@ __IAR_FT void __iar_uint32_write(void const *ptr, uint32_t val)
 
 #include "iccarm_builtin.h"
 
-#define __disable_irq       __iar_builtin_disable_interrupt
 #define __enable_irq        __iar_builtin_enable_interrupt
 #define __arm_rsr           __iar_builtin_rsr
 #define __arm_wsr           __iar_builtin_wsr
+
+/**
+  \brief   Disable IRQ Interrupts
+  \details Disables IRQ interrupts by setting special-purpose register PRIMASK.
+           Can only be executed in Privileged modes.
+  \return  Previous state of PRIMASK (Cortex-M, 0 or 1) or the I bit of
+           CPSR/DAIF (A/R-profile, 0 or 0x80).
+ */
+__IAR_FT uint32_t __disable_irq(void)
+{
+#if defined (__aarch64__)
+  uint64_t daif = __arm_rsr("DAIF");
+  __iar_builtin_disable_interrupt();
+  return (uint32_t)(daif & 0x80U);
+#elif (__ARM_ARCH_PROFILE == 'M')
+  uint32_t primask = __arm_rsr("PRIMASK");
+  __iar_builtin_disable_interrupt();
+  return (primask & 0x1U);
+#else
+  uint32_t cpsr = __arm_rsr("CPSR");
+  __iar_builtin_disable_interrupt();
+  return (cpsr & 0x80U);
+#endif
+}
 
 #define __NOP     __iar_builtin_no_operation
 #define __WFI     __iar_builtin_WFI

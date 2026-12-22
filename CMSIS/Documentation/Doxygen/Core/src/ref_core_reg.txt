@@ -636,7 +636,12 @@ void __enable_irq(void);
 /** \brief  Globally disables interrupts and configurable fault handlers
     \details 
     The function disables interrupts and all configurable fault handlers by setting PRIMASK. 
-    The function uses the instruction <b>CPSID i</b>.
+    The function uses the instructions <b>MRS</b> and <b>CPSID i</b>.
+
+    \returns
+        - Previous PRIMASK register value:
+            - =0 interrupts were enabled
+            - =1 interrupts were disabled
 
     \remarks
         - Can be executed in privileged mode only. 
@@ -646,7 +651,7 @@ void __enable_irq(void);
     \sa 
         - \ref __enable_irq;  __set_BASEPRI; __set_CONTROL; __set_PRIMASK
  */
-void __disable_irq(void);
+uint32_t __disable_irq(void);
 
 
 /**************************************************************************************************/
