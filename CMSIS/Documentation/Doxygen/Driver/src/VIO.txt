@@ -28,12 +28,13 @@ template file (\b %vio.c), an exemplary implementation is shown:
 
 \code
 // Input, output variables
-__USED uint32_t vioSignalIn;                // Memory for incoming signal
-__USED uint32_t vioSignalOut;               // Memory for outgoing signal
-__USED int32_t  vioValue[VIO_VALUE_NUM];    // Memory for value used in vioGetValue/vioSetValue
+__USED volatile uint32_t vioSignalIn;        // Memory for incoming signal
+__USED volatile uint32_t vioSignalOut;       // Memory for outgoing signal
+__USED volatile int32_t  vioValue[VIO_VALUE_NUM]; // Memory for value used in vioGetValue/vioSetValue
 \endcode
 
-Use these memory locations to monitor or set the variables as required in the application.
+A debugger can monitor or update these locations while the application is running.
+The \c volatile qualifier ensures that the compiler retains the individual memory accesses.
 
 Two defines are available that help to disconnect the actual peripherals and enable virtual I/Os: \c CMSIS_VIN and
 \c CMSIS_VOUT. They help to write code that can be used in testing environments without real hardware access. The following
@@ -55,7 +56,9 @@ void vioInit (void) {
   vioSignalIn  = 0U;
   vioSignalOut = 0U;
  
-  memset(vioValue, 0, sizeof(vioValue));
+  for (uint32_t i = 0U; i < VIO_VALUE_NUM; ++i) {
+    vioValue[i] = 0;
+  }
  
 #if !defined CMSIS_VOUT
 // Add user code here:

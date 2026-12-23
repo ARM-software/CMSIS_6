@@ -22,7 +22,6 @@
  * limitations under the License.
  */
 
-#include <string.h>
 #include "cmsis_vio.h"
 
 #include "RTE_Components.h"                 // Component selection
@@ -37,9 +36,9 @@
 #define VIO_VALUE_NUM           5U          // Number of values
 
 // VIO input, output variables
-__USED uint32_t vioSignalIn;                // Memory for incoming signal
-__USED uint32_t vioSignalOut;               // Memory for outgoing signal
-__USED int32_t  vioValue[VIO_VALUE_NUM];    // Memory for value used in vioGetValue/vioSetValue
+__USED volatile uint32_t vioSignalIn;        // Memory for incoming signal
+__USED volatile uint32_t vioSignalOut;       // Memory for outgoing signal
+__USED volatile int32_t  vioValue[VIO_VALUE_NUM]; // Memory for value used in vioGetValue/vioSetValue
 
 #if !defined CMSIS_VOUT
 // Add global user types, variables, functions here:
@@ -65,7 +64,9 @@ void vioInit (void) {
   vioSignalIn  = 0U;
   vioSignalOut = 0U;
 
-  memset(vioValue, 0, sizeof(vioValue));
+  for (uint32_t i = 0U; i < VIO_VALUE_NUM; ++i) {
+    vioValue[i] = 0;
+  }
 
 #if !defined CMSIS_VOUT
 // Add user code here:
@@ -85,8 +86,7 @@ void vioSetSignal (uint32_t mask, uint32_t signal) {
 
 #endif
 
-  vioSignalOut &= ~mask;
-  vioSignalOut |=  mask & signal;
+  vioSignalOut = (vioSignalOut & ~mask) | (mask & signal);
 
 #if !defined CMSIS_VOUT
 // Add user code here:
