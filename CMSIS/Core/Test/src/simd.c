@@ -466,6 +466,9 @@ void pkhtb() {
     // CHECK-LABEL: <pkhtb>:
     // CHECK: pkhtb {{r[0-9]+}}, {{r[0-9]+}}, {{r[0-9]+}}, asr #11
     volatile uint32_t result = __PKHTB(s32_1, s32_2, 11);
+
+    // CHECK: pkhtb {{r[0-9]+}}, {{r[0-9]+}}, {{r[0-9]+}}, asr #8
+    result = __PKHTB(s32_1, s32_2, 1U ? 8U : 16U);
     // CHECK: {{(bx lr)|(pop {.*pc})}}
 }
 
