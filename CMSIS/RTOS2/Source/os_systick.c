@@ -42,6 +42,14 @@
 
 static uint8_t PendST __attribute__((section(".bss.os")));
 
+// Preserve the target of a single SysTick without replaying pending bits.
+static inline void SysTick_WritePending (uint32_t command) {
+#if defined(SCB_ICSR_STTNS_Msk)
+  command |= SCB->ICSR & SCB_ICSR_STTNS_Msk;
+#endif
+  SCB->ICSR = command;
+}
+
 // Setup OS Tick.
 __WEAK int32_t OS_Tick_Setup (uint32_t freq, IRQHandler_t handler) {
   uint32_t load;
@@ -57,6 +65,11 @@ __WEAK int32_t OS_Tick_Setup (uint32_t freq, IRQHandler_t handler) {
     //lint -e{904} "Return statement before end of function"
     return (-1);
   }
+
+  // Stop the previous timebase before changing priority. Writing VAL clears
+  // COUNTFLAG but does not clear an already pending SysTick exception.
+  SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_TICKINT_Msk;
+  SysTick_WritePending(SCB_ICSR_PENDSTCLR_Msk);
 
   // Set SysTick Interrupt Priority
 #if   ((defined(__ARM_ARCH_8M_MAIN__)   && (__ARM_ARCH_8M_MAIN__   != 0)) || \
@@ -76,7 +89,6 @@ __WEAK int32_t OS_Tick_Setup (uint32_t freq, IRQHandler_t handler) {
 #error "Unknown ARM Core!"
 #endif
 
-  SysTick->CTRL =  SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_TICKINT_Msk;
   SysTick->LOAD =  load;
   SysTick->VAL  =  0U;
 
@@ -90,7 +102,7 @@ __WEAK void OS_Tick_Enable (void) {
 
   if (PendST != 0U) {
     PendST = 0U;
-    SCB->ICSR = SCB_ICSR_PENDSTSET_Msk;
+    SysTick_WritePending(SCB_ICSR_PENDSTSET_Msk);
   }
 
   SysTick->CTRL |=  SysTick_CTRL_ENABLE_Msk;
@@ -102,7 +114,7 @@ __WEAK void OS_Tick_Disable (void) {
   SysTick->CTRL &= ~SysTick_CTRL_ENABLE_Msk;
 
   if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk) != 0U) {
-    SCB->ICSR = SCB_ICSR_PENDSTCLR_Msk;
+    SysTick_WritePending(SCB_ICSR_PENDSTCLR_Msk);
     PendST = 1U;
   }
 }
