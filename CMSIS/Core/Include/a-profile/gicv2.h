@@ -707,6 +707,9 @@ __STATIC_INLINE void GIC_DistInit(void)
   GIC_DisableDistributor();
   //Get the maximum number of interrupts that the GIC supports
   num_irq = 32U * ((GIC_DistributorInfo() & 0x1FU) + 1U);
+  if (num_irq > 1020U) {
+    num_irq = 1020U;  // IDs 1020-1023 are reserved for special purposes.
+  }
 
   /* Priority level is implementation defined.
    To determine the number of priority bits implemented write 0xFF to an IPRIORITYR
@@ -714,16 +717,15 @@ __STATIC_INLINE void GIC_DistInit(void)
   GIC_SetPriority((IRQn_Type)0U, 0xFFU);
   priority_field = GIC_GetPriority((IRQn_Type)0U);
 
-  for (i = 32U; i < num_irq; i++)
+  // Initialize four SPIs per word without narrowing the hardware IDs to IRQn_Type.
+  priority_field = (priority_field / 2U) * 0x01010101U;
+  for (i = 32U; i < num_irq; i += 4U)
   {
-      //Disable the SPI interrupt
-      GIC_DisableIRQ((IRQn_Type)i);
-      //Set level-sensitive (and N-N model)
-      GIC_SetConfiguration((IRQn_Type)i, 0U);
-      //Set priority
-      GIC_SetPriority((IRQn_Type)i, priority_field/2U);
-      //Set target list to CPU0
-      GIC_SetTarget((IRQn_Type)i, 1U);
+    // Disable the four interrupts and configure them as level-sensitive.
+    GICDistributor->ICENABLER[i / 32U] = 0xFU << (i % 32U);
+    GICDistributor->ICFGR[i / 16U] &= ~(0xFFU << ((i % 16U) * 2U));
+    GICDistributor->IPRIORITYR[i / 4U] = priority_field;
+    GICDistributor->ITARGETSR[i / 4U] = 0x01010101U;  // Target CPU0.
   }
   //Enable distributor
   GIC_EnableDistributor();
