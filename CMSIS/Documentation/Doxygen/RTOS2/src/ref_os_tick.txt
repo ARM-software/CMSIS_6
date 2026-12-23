@@ -40,6 +40,11 @@ The parameter \em handler defines the interrupt handler function that is called.
 The timer should only be initialized and configured but must not be started to create interrupts.
 The RTOS kernel calls the function \ref OS_Tick_Enable to start the timer interrupts.
 
+On Cortex-M, successful setup clears any SysTick exception pending from the previous
+configuration. When taking over a running SysTick, mask the SysTick exception during
+setup so the previous handler cannot run during the handover. To pause the timer and
+preserve a pending tick, use \ref OS_Tick_Disable and \ref OS_Tick_Enable instead.
+
 <b>Cortex-M SysTick implementation:</b>
 \code
 #ifndef SYSTICK_IRQ_PRIORITY
@@ -47,6 +52,13 @@ The RTOS kernel calls the function \ref OS_Tick_Enable to start the timer interr
 #endif
 
 static uint8_t PendST;
+
+static inline void SysTick_WritePending (uint32_t command) {
+#if defined(SCB_ICSR_STTNS_Msk)
+  command |= SCB->ICSR & SCB_ICSR_STTNS_Msk;
+#endif
+  SCB->ICSR = command;
+}
 
 int32_t  OS_Tick_Setup (uint32_t freq, IRQHandler_t handler) {
   (void)handler;
@@ -61,9 +73,10 @@ int32_t  OS_Tick_Setup (uint32_t freq, IRQHandler_t handler) {
     return (-1);
   }
  
+  SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_TICKINT_Msk;
+  SysTick_WritePending(SCB_ICSR_PENDSTCLR_Msk);
   NVIC_SetPriority(SysTick_IRQn, SYSTICK_IRQ_PRIORITY);
  
-  SysTick->CTRL =  SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_TICKINT_Msk;
   SysTick->LOAD =  load;
   SysTick->VAL  =  0U;
  
@@ -88,7 +101,7 @@ void  OS_Tick_Enable (void) {
 
   if (PendST != 0U) {
     PendST = 0U;
-    SCB->ICSR = SCB_ICSR_PENDSTSET_Msk;
+    SysTick_WritePending(SCB_ICSR_PENDSTSET_Msk);
   }
 
   SysTick->CTRL |=  SysTick_CTRL_ENABLE_Msk;
@@ -112,7 +125,7 @@ void  OS_Tick_Disable (void) {
   SysTick->CTRL &= ~SysTick_CTRL_ENABLE_Msk;
 
   if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk) != 0U) {
-    SCB->ICSR = SCB_ICSR_PENDSTCLR_Msk;
+    SysTick_WritePending(SCB_ICSR_PENDSTCLR_Msk);
     PendST = 1U;
   }
 
