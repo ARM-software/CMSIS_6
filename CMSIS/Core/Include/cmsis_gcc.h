@@ -262,7 +262,8 @@ __STATIC_FORCEINLINE uint32_t __ROR(uint32_t op1, uint32_t op2)
   \param [in]    value  is ignored by the processor.
                  If required, a debugger can use it to store additional information about the breakpoint.
  */
-#define __BKPT(value) __ASM volatile ("bkpt "#value)
+#define __BKPT(value)           __CMSIS_BKPT_IMM(value)
+#define __CMSIS_BKPT_IMM(value) __ASM volatile ("bkpt " #value)
 
 
 /**
