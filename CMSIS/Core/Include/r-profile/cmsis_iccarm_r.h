@@ -41,7 +41,7 @@
   #define __set_FPEXC(VALUE) (__arm_wsr("FPEXC", VALUE))
 #else
   #define __get_FPEXC()             ( 0 )
-  #define __set_FPEXC(VALUE)        ((void)VALUE)
+  #define __set_FPEXC(VALUE)        ((void)(VALUE))
 #endif
 
 #define __get_CP(cp, op1, RT, CRn, CRm, op2)                                   \
