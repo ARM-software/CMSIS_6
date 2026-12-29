@@ -40,6 +40,10 @@ typedef uint32_t TZ_ModuleId_t;
 /// \details TZ Memory ID identifies an allocated memory slot.
 typedef uint32_t TZ_MemoryId_t;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /// Initialize secure context memory system
 /// \return execution status (1: success, 0: error)
 uint32_t TZ_InitContextSystem_S (void);
@@ -64,5 +68,9 @@ uint32_t TZ_LoadContext_S (TZ_MemoryId_t id);
 /// \param[in]  id  TrustZone memory slot identifier
 /// \return execution status (1: success, 0: error)
 uint32_t TZ_StoreContext_S (TZ_MemoryId_t id);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif  // TZ_CONTEXT_H
